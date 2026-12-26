@@ -1,0 +1,43 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+keystore/
+secrets/
+
+# macOS
+.DS_Store
+
+# Node.js
+node_modules/
+dist/
+.next/
+
+# Java / Spring Boot
+.gradle/
+build/
+target/
+*.class
+
+# Python
+__pycache__/
+.venv/
+venv/
+*.pyc
+
+# Hardhat
+blockchain/artifacts/
+blockchain/cache/
+blockchain/coverage/
+blockchain/typechain-types/
+
+# AI model weights
+*.pt
+*.pth
+*.onnx
+*.safetensors
+
+# IDE
+.idea/
