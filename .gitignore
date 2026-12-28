@@ -32,6 +32,7 @@ blockchain/artifacts/
 blockchain/cache/
 blockchain/coverage/
 blockchain/typechain-types/
+blockchain/ignition/deployments/chain-31337/
 
 # AI model weights
 *.pt
