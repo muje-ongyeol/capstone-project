@@ -5,5 +5,3 @@ artifacts
 cache
 types
 coverage
-.agents
-.claude
