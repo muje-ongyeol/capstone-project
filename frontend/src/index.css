@@ -1,0 +1,15 @@
+/* 모든 화면에 공통으로 적용되는 기본 스타일 */
+@import './styles/tokens.css';
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-base);
+  font-size: var(--text-base);
+  line-height: 1.6;
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="1800" viewBox="0 0 600 1800">
+  <rect width="600" height="1800" fill="#e9e2d3"/>
+  <rect x="20" y="20" width="560" height="1760" fill="none" stroke="#a89878" stroke-width="6"/>
+  <text x="50%" y="50%" text-anchor="middle" font-family="sans-serif" fill="#6b5d43">
+    <tspan x="50%" font-size="64">족자</tspan>
+    <tspan x="50%" dy="70" font-size="40">자리 표시용 600×1800</tspan>
+  </text>
+</svg>

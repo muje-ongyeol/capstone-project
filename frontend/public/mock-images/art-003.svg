@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1000" viewBox="0 0 2400 1000">
+  <rect width="2400" height="1000" fill="#e9e2d3"/>
+  <rect x="20" y="20" width="2360" height="960" fill="none" stroke="#a89878" stroke-width="6"/>
+  <text x="50%" y="50%" text-anchor="middle" font-family="sans-serif" fill="#6b5d43">
+    <tspan x="50%" font-size="64">병풍</tspan>
+    <tspan x="50%" dy="70" font-size="40">자리 표시용 2400×1000</tspan>
+  </text>
+</svg>
