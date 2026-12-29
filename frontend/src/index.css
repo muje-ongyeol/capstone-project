@@ -1,15 +1,11 @@
 /* 모든 화면에 공통으로 적용되는 기본 스타일 */
+@import 'tailwindcss';
 @import './styles/tokens.css';
 
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  background: var(--color-background);
-  color: var(--color-text);
-  font-family: var(--font-base);
-  font-size: var(--text-base);
-  line-height: 1.6;
+@layer base {
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    /* 한글이 단어 중간에서 줄바꿈되지 않게 합니다. (예: "확인합니/다" 방지) */
+    word-break: keep-all;
+  }
 }
