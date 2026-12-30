@@ -1,0 +1,13 @@
+# 모든 프로필에 공통으로 적용되는 설정
+# 실행할 때 프로필을 반드시 지정한다: --spring.profiles.active=local 또는 dev
+spring:
+  application:
+    name: backend
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate # 테이블은 Flyway로만 변경하고, JPA는 일치 여부만 검사한다
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
