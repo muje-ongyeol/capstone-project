@@ -1,0 +1,46 @@
+/* 좁은 화면에서는 표만 옆으로 밀어서 봅니다. */
+.table-scroll {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 700px;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+.table th,
+.table td {
+  padding: 11px 20px 11px 0;
+  border-bottom: 1px solid var(--color-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table thead th {
+  padding: 0 20px 8px 0;
+  color: var(--color-muted);
+  font-size: 15px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.table tbody th {
+  font-weight: 700;
+}
+
+.table th:last-child,
+.table td:last-child {
+  padding-right: 0;
+}
+
+.table tbody tr:hover > * {
+  background: var(--color-hover);
+}
+
+.table-empty {
+  margin: 0;
+  color: var(--color-sub);
+}

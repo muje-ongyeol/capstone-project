@@ -1,0 +1,36 @@
+/* 02 대시보드. 값은 A-2 시안 그대로입니다. */
+.dashboard__section {
+  margin-bottom: 72px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-line);
+}
+
+.dashboard__section h2 {
+  margin: 0 0 22px;
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 40px;
+  letter-spacing: -0.01em;
+}
+
+.dashboard__task,
+.dashboard__conflict {
+  color: var(--color-danger);
+}
+
+.dashboard__task:hover {
+  text-decoration-thickness: 2px;
+}
+
+.dashboard__note {
+  color: var(--color-muted);
+}
+
+.dashboard__more {
+  width: 300px;
+  max-width: 100%;
+  height: auto;
+  margin-top: 20px;
+  padding: 8px 16px;
+  font-size: 17px;
+}

@@ -3,6 +3,7 @@
 import { createBrowserRouter } from 'react-router'
 import RequireLogin from './auth/RequireLogin.tsx'
 import AppLayout from './components/layout/AppLayout.tsx'
+import PagePlaceholder from './components/layout/PagePlaceholder.tsx'
 import ArtworksPage from './pages/ArtworksPage.tsx'
 import DashboardPage from './pages/DashboardPage.tsx'
 import ErrorPage from './pages/ErrorPage.tsx'
@@ -29,6 +30,12 @@ export const router = createBrowserRouter([
           { index: true, element: <DashboardPage /> },
           { path: 'artworks', element: <ArtworksPage /> },
           { path: 'loans', element: <LoansPage /> },
+          // 아직 만들지 않은 화면. 대시보드에서 눌렀을 때 '준비 중'을 보여 줍니다.
+          { path: 'loans/new', element: <PagePlaceholder title="대여 등록" /> },
+          { path: 'loans/:id', element: <PagePlaceholder title="대여 상세" /> },
+          { path: 'loans/:id/return-photo', element: <PagePlaceholder title="반입 후 사진 등록" /> },
+          { path: 'loans/:id/compare', element: <PagePlaceholder title="대여 전·후 비교" /> },
+          { path: 'reports/:id/review', element: <PagePlaceholder title="손상 검토" /> },
         ],
       },
       { path: 'verify', element: <VerifyPage /> }, // 로그인 없이 쓰는 화면
