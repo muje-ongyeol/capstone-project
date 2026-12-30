@@ -1,11 +1,45 @@
 /* 모든 화면에 공통으로 적용되는 기본 스타일 */
-@import 'tailwindcss';
+/* 글꼴: 화면에 나온 글자에 필요한 조각만 내려받습니다. */
+@import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
+@import '@fontsource/hahmlet/600.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
 @import './styles/tokens.css';
 
-@layer base {
-  body {
-    @apply bg-background font-sans text-foreground antialiased;
-    /* 한글이 단어 중간에서 줄바꿈되지 않게 합니다. (예: "확인합니/다" 방지) */
-    word-break: keep-all;
-  }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.5;
+  /* 한글이 단어 중간에서 줄바꿈되지 않게 합니다. (예: "확인합니/다" 방지) */
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* 키보드(Tab)로 이동할 때 지금 위치를 보여 주는 테두리 */
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
 }

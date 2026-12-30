@@ -1,35 +1,43 @@
 /*
-  디자인 토큰: 색·폰트·글자 크기·간격을 모아 둔 파일
-  디자인이 확정되면 이 파일의 값만 바꾸면 전체 화면에 반영됩니다. 지금 값은 모두 임시입니다.
-
-  Tailwind와 연결되어 있어서, 여기 적은 이름이 그대로 클래스 이름이 됩니다.
-    --color-primary  →  text-primary, bg-primary, border-primary
-    --text-title     →  text-title
-  색은 이 파일에 적은 것만 쓸 수 있게 Tailwind 기본 색(red-500 등)은 꺼 두었습니다.
-  새 색이 필요하면 여기에 추가합니다.
+  디자인 토큰: 색·폰트·크기를 모아 둔 파일 (A-2 관리대장 디자인, 2026-12-30 확정)
+  화면 CSS에서는 색 값을 직접 적지 않고 var(--color-ink)처럼 여기 이름을 가져다 씁니다.
 */
-@theme {
-  /* Tailwind 기본 색 끄기 */
-  --color-*: initial;
+:root {
+  /* 기본 색: 흰 바탕, 검은 글자, 검은 선 */
+  --color-bg: #ffffff;
+  --color-ink: #000000;
+  --color-line: #000000;
+  --color-on-ink: #ffffff; /* 검은 바탕 위의 글자 */
 
-  /* 색 */
-  --color-background: #ffffff; /* 화면 배경 */
-  --color-surface: #f7f6f3; /* 머리글·카드처럼 살짝 구분되는 배경 */
-  --color-foreground: #222222; /* 기본 글자 */
-  --color-muted: #666666; /* 덜 중요한 글자 */
-  --color-border: #e3e1dc; /* 테두리·구분선 */
-  --color-primary: #2f5d50; /* 대표 색 (제목, 선택된 메뉴, 주요 버튼) */
-  --color-primary-foreground: #ffffff; /* 대표 색 위의 글자 */
-  --color-success: #2e7d32; /* 성공·'검증됨' */
-  --color-warning: #b26a00; /* 주의·확정 전 */
-  --color-danger: #c62828; /* 에러·정합 실패 */
+  /* 보조 색 */
+  --color-muted: #767676; /* 상위 이름, 표 머리글 */
+  --color-sub: #6b6b6b; /* 보조 글자 */
+  --color-line-header: #e5e5e5; /* 상단 메뉴 아래 선 */
+  --color-line-soft: #cfcfcf; /* 메모장 안쪽의 옅은 선 */
+  --color-line-control: #8c8c8c; /* 입력칸 테두리 */
+  --color-divider: #b5b5b5; /* 기관명과 이름 사이의 세로선 */
+  --color-hover: #f7f7f7;
+  --color-selected: #f2f2f2; /* 고른 줄 바탕 */
 
-  /* 폰트: 앞에서부터 컴퓨터에 있는 것을 사용 */
-  --font-sans: system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  /* 뜻이 있는 색: 정해진 곳에만 씁니다 */
+  --color-danger: #c4281c; /* 변조 의심, 해시 불일치, 다음 할 일 */
+  --color-verified: #2f6b47; /* 검증 성공만 */
 
-  /* 글자 크기 (text-sm, text-base 같은 기본 크기도 그대로 쓸 수 있음) */
-  --text-title: 1.75rem; /* 화면 제목 */
+  /* 손상 유형 */
+  --color-damage-flaking: #cf8a2e; /* 박락 */
+  --color-damage-tear: #b93a2e; /* 찢김 */
+  --color-damage-discoloration: #7a68b3; /* 변색 */
+  --color-damage-other: #3f7f86; /* 기타 */
 
-  /* 간격: p-4, gap-2처럼 쓰는 숫자 1칸의 크기. 바꾸면 모든 간격이 같은 비율로 바뀜 */
-  --spacing: 0.25rem;
+  /* 폰트: 앞에서부터 쓸 수 있는 것을 사용 */
+  --font-sans:
+    'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR',
+    sans-serif;
+  --font-logo: Hahmlet, 'Noto Serif KR', serif; /* 로고에만 */
+  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; /* 해시·지갑 주소에만 */
+
+  /* 크기 */
+  --page-width: 1240px; /* 내용 폭 (양옆 여백 제외) */
+  --page-gutter: 32px; /* 양옆 여백 */
+  --control-height: 42px; /* 버튼 높이 */
 }

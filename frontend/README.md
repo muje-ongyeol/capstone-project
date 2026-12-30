@@ -24,10 +24,10 @@ npm run dev   # 개발 서버 실행 → http://localhost:5173
 | --- | --- |
 | `src/router.tsx` | 주소(URL)와 화면 연결 |
 | `src/components/layout/` | 공통 레이아웃 (상단 메뉴) |
-| `src/pages/` | 화면 (작품 관리, 대여 이관, 기록 작성, 검증) |
+| `src/pages/` | 화면 (대시보드, 작품, 대여, 검증) |
 | `src/api/` | API 함수. 지금은 mock 데이터 사용 (`client.ts`의 `USE_MOCK`) |
 | `src/api/mock/` | 가짜 작품·이력 데이터 (모두 지어낸 값) |
 | `src/types/` | 데이터 모양(타입). 응답 형식 확정 전이라 가정한 부분이 있음 |
-| `src/styles/tokens.css` | 색·폰트·간격 디자인 토큰. Tailwind 클래스로 연결됨 (디자인 확정 시 여기만 수정) |
+| `src/styles/tokens.css` | 색·폰트·크기 디자인 토큰. 화면 CSS에서 `var(--이름)`으로 사용 |
 | `public/mock-images/` | 비율이 다른 자리 표시용 이미지 |
 | `docs/api-spec.md` | API 명세 v0 (경로 목록) |
