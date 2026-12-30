@@ -59,6 +59,25 @@ docker compose down           # 종료
 - DB 데이터는 종료해도 남습니다. `docker compose down -v`를 실행하면 모두 삭제됩니다.
 - 로컬 블록체인은 재시작하면 초기화되므로 컨트랙트를 다시 배포해야 합니다.
 
+### 백엔드 실행
+
+Java 21이 필요합니다. 로컬 DB를 먼저 실행한 뒤 `backend/`에서 실행해 주세요.
+
+```sh
+cd backend
+./gradlew bootRun --args='--spring.profiles.active=local'  # 실행
+./gradlew test                                             # 테스트 (로컬 DB 필요)
+```
+
+| 주소 | 내용 |
+| --- | --- |
+| `http://localhost:8080/swagger-ui.html` | Swagger |
+| `http://localhost:8080/actuator/health` | 서버 상태 |
+
+- `local`은 레포 최상위의 `.env`를 읽습니다. `dev`는 `.env`를 읽지 않으므로 `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `RPC_URL`, `CHAIN_ID`를 환경변수로 전달해야 합니다.
+- DB 구조는 `backend/src/main/resources/db/migration/`에 새 버전 파일을 추가해 변경합니다. 이미 적용된 파일은 수정하지 않습니다.
+- 공통 응답 형식과 오류 코드는 [docs/api/common-response.md](docs/api/common-response.md)를 참고해 주세요.
+
 ## 협업 규칙
 
 브랜치, 커밋, PR 규칙은 [CONTRIBUTING.md](CONTRIBUTING.md)를 참고해 주세요.
