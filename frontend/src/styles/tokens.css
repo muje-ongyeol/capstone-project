@@ -9,6 +9,11 @@
   --color-line: #000000;
   --color-on-ink: #ffffff; /* 검은 바탕 위의 글자 */
 
+  /* 검은 바탕 위의 보조 색 */
+  --color-on-ink-sub: #cfcfcf;
+  --color-on-ink-muted: #a6a6a6;
+  --color-on-ink-line: rgb(255 255 255 / 22%);
+
   /* 보조 색 */
   --color-muted: #767676; /* 상위 이름, 표 머리글 */
   --color-sub: #6b6b6b; /* 보조 글자 */
@@ -18,6 +23,9 @@
   --color-divider: #b5b5b5; /* 기관명과 이름 사이의 세로선 */
   --color-hover: #f7f7f7;
   --color-selected: #f2f2f2; /* 고른 줄 바탕 */
+
+  --color-ink-hover: #333333; /* 검은 버튼에 마우스를 올렸을 때 */
+  --color-disabled: #ececec; /* 누를 수 없는 버튼 바탕 */
 
   /* 뜻이 있는 색: 정해진 곳에만 씁니다 */
   --color-danger: #c4281c; /* 변조 의심, 해시 불일치, 다음 할 일 */

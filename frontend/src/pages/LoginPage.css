@@ -1,0 +1,220 @@
+/* 01 로그인. 값은 A-2 시안 그대로입니다. */
+.login {
+  display: flex;
+  flex-wrap: wrap; /* 좁은 화면에서는 소개와 로그인 칸이 위아래로 놓입니다. */
+  min-height: max(900px, 100vh);
+  font-size: 16px;
+}
+
+/* 왼쪽: 검은 소개 칸 */
+.login__intro {
+  position: relative;
+  flex: 1 1 min(532px, 100%); /* 시안의 420px + 양옆 여백 112px */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 648px; /* 시안의 560px + 위아래 여백 88px */
+  padding: 48px 56px 40px;
+  overflow: hidden;
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+}
+
+.login__landscape {
+  position: absolute;
+  top: 21%;
+  left: 0;
+  width: 100%;
+  height: auto;
+  filter: grayscale(1);
+}
+
+/* 글자가 배경 그림보다 위에 오게 합니다. */
+.login__intro-block {
+  position: relative;
+}
+
+.login__intro p {
+  margin: 0;
+  font-weight: 400;
+}
+
+.login__brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.login__brand svg {
+  flex: none;
+}
+
+.login__logo,
+.login__logo-en {
+  font-family: var(--font-logo);
+  font-weight: 600;
+}
+
+.login__logo {
+  font-size: 30px;
+  line-height: 1.25;
+}
+
+.login__logo-en {
+  color: var(--color-on-ink-muted);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.login__intro .login__tagline {
+  margin-top: 10px;
+  color: var(--color-on-ink-sub);
+}
+
+.login__feature {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.login__intro .login__headline {
+  margin-top: 14px;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+}
+
+.login__intro .login__description {
+  margin-top: 5px;
+  color: var(--color-on-ink-sub);
+  font-size: 17px;
+}
+
+.login__intro .login__note {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-on-ink-line);
+  color: var(--color-on-ink-muted);
+  font-size: 14px;
+}
+
+.login__intro .login__secured {
+  margin-top: 1px;
+  font-size: 14px;
+}
+
+/* 오른쪽: 로그인 칸 */
+.login__panel {
+  flex: 1 1 min(468px, 100%); /* 시안의 420px + 양옆 여백 48px */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 48px 24px;
+}
+
+.login__form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 360px;
+}
+
+.login__form h1 {
+  margin: 0 0 8px;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 45px;
+  letter-spacing: -0.01em;
+}
+
+.login__field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.login__field label {
+  font-weight: 700;
+}
+
+.login__input {
+  display: flex;
+  align-items: center;
+  height: 50px; /* 시안의 48px + 위아래 테두리 2px */
+  padding: 0 6px 0 14px;
+  border: 1px solid var(--color-line-control);
+}
+
+.login__input:focus-within {
+  border-color: var(--color-line);
+  outline: 1px solid var(--color-line);
+}
+
+.login__input input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--color-ink);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.login__input input::placeholder {
+  color: var(--color-sub);
+}
+
+.login__eye {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-sub);
+  cursor: pointer;
+}
+
+.login__eye[aria-pressed='true'] {
+  color: var(--color-ink);
+}
+
+.login__error {
+  margin: 0;
+  color: var(--color-danger);
+  font-size: 15px;
+}
+
+.login__submit,
+.login__verify {
+  height: 48px;
+  font-size: 15px;
+}
+
+.login__submit {
+  margin-top: 4px;
+}
+
+/* 글자 양옆의 가로선 */
+.login__divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--color-sub);
+  font-size: 15px;
+}
+
+.login__divider::before,
+.login__divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--color-line-soft);
+}
