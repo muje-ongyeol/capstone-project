@@ -1,203 +1,148 @@
-# 작품 API 요청·응답 형식 제안 (프론트엔드)
+# 작품 API: 화면에 더 필요한 항목 (프론트엔드 제안)
 
-관련 Issue: #15 (1/2 회의에서 합의)
-작성: 서지현 (프론트엔드)
+- 관련 Issue: #15 (1/2 회의에서 합의)
+- 작성: 서지현 (프론트엔드), 2026-12-31
 
-작품 등록·목록·상세 화면을 만들 때 프론트에 필요한 정보를 정리했습니다.
-**확정안이 아니라 제안입니다.** 필드 이름과 형식은 백엔드가 편한 쪽으로 바꿔도 됩니다.
-"✅ 꼭 필요"라고 표시한 항목만 빠지지 않으면 화면을 만들 수 있습니다.
+작품 등록·목록·상세 화면의 확정 디자인 시안과 Notion API 명세를 비교했습니다.
+**필드 이름과 형식은 명세를 그대로 따르고, 화면에 필요한데 명세에 없거나 다른 것만 적었습니다.** 추가하는 필드 이름은 모두 제안이니 편한 이름으로 바꿔도 됩니다.
 
-## 1. 공통 규칙 제안
+## 1. 회의에서 정할 것
 
-| 항목 | 제안 | 이유 |
+| # | 질문 | 프론트 제안 |
 | --- | --- | --- |
-| 필드 이름 | camelCase (`accessionNumber`) | JS 코드에서 그대로 쓰기 쉬움 |
-| 날짜·시각 | ISO 8601, 시간대 포함 (`2026-12-29T10:00:00+09:00`) | 브라우저에서 바로 변환 가능 |
-| 코드값 | 영어 대문자 코드 (`ON_LOAN`) | 화면에 보이는 한글은 프론트가 바꿔서 표시 |
-| 값이 없을 때 | 필드를 빼지 않고 `null` | 화면에서 "없음" 처리를 한 가지로 통일 |
-| ID | 숫자든 문자열이든 상관없음 | 프론트는 받은 값을 그대로 다시 보냄 |
+| 1 | 화면의 '작품 ID'(`OG-2024-0012`)를 추가할 수 있나요? | `artworkCode` 추가, 등록할 때 서버가 생성. `managementNumber`는 '소장번호'로 표시 |
+| 2 | 작품 상태를 2개에서 5개로 늘릴 수 있나요? | 수장 중, 반출 준비, 대여 중, 반입 확인, 보존처리 중. 대여와 보존처리 진행에 맞춰 서버가 계산 |
+| 3 | 목록에 진행 중인 대여, 다음 할 일, 상태별 개수를 넣을 수 있나요? | 추가 (3번 참고) |
+| 4 | 재질을 `지본수묵담채`처럼 받을 수 있나요? | `material`을 자유 입력으로 변경. `PAPER`·`SILK` 구분이 필요하면 다른 필드로 분리 |
+| 5 | `category`(회화·서예)는 필수인가요? | 시안의 등록 화면에는 없습니다. 필요하면 화면에 추가하겠습니다 |
+| 6 | 족자·병풍 같은 형태를 추가할 수 있나요? | `format` 추가 |
+| 7 | 기준 사진과 촬영일은 어디에 저장하나요? | 대표 이미지는 `thumbnailFileId`, 촬영일이 있는 기준 사진은 `INTAKE` 리포트로 저장. 등록 화면에서 두 API를 이어서 호출 |
+| 8 | 이미지의 가로·세로 픽셀을 받을 수 있나요? | 추가. 긴 족자와 넓은 병풍의 자리를 미리 잡는 데 씁니다 |
+| 9 | 이미지 주소는 토큰 없이 열리나요? 만료 시간이 있나요? | `<img>` 태그는 토큰을 보낼 수 없어 S3 presigned URL 같은 방식이 필요합니다 |
+| 10 | `LOAN_RETURN_AFTER`를 화면에서 '반입 후'로 불러도 되나요? | 시안은 소장 기관 기준으로 '반출 전 / 반입 후'를 씁니다. 명세의 `LOAN_IN_AFTER`(대여처 반입 후)와 헷갈리지 않게 말을 맞추고 싶습니다 |
 
-## 2. 작품 등록 — `POST /api/v1/artworks`
+## 2. 작품 등록: `POST /api/v1/artworks`
 
-### 요청
-
-```json
-{
-  "accessionNumber": "OG-2026-001",
-  "title": "추경산수도",
-  "artist": "작자 미상",
-  "period": "조선 후기",
-  "format": "HANGING_SCROLL",
-  "material": "종이에 수묵담채",
-  "heightCm": 120,
-  "widthCm": 40,
-  "location": "수장고 A-3",
-  "description": "가을 산과 계곡을 세로로 긴 화면에 담은 산수화.",
-  "imageFileId": "file-1024"
-}
-```
-
-| 필드 | 뜻 | 필수 제안 | 비고 |
-| --- | --- | --- | --- |
-| `accessionNumber` | 소장품번호 | 필수 | 같은 기관 안에서 중복이면 409 |
-| `title` | 작품명 | 필수 | |
-| `artist` | 작가 | 선택 | 모르면 "작자 미상" 또는 `null` 중 정하기 |
-| `period` | 시대 | 선택 | 자유 입력 (예: 조선 후기) |
-| `format` | 형태 | 필수 | 아래 코드표 |
-| `material` | 재질 | 선택 | 자유 입력 |
-| `heightCm`, `widthCm` | 크기 (cm) | 필수 | 숫자 |
-| `location` | 소장 위치 | 선택 | 기획 문서에 있는 항목 |
-| `description` | 설명 | 선택 | |
-| `imageFileId` | 대표 이미지 | 선택 | `POST /files`로 먼저 올리고 받은 ID |
-
-- 기관은 요청에 넣지 않고, 로그인한 사용자의 기관으로 정한다고 가정했습니다.
-- 대표 이미지는 **① `POST /files`로 업로드 → ② 받은 파일 ID를 등록 요청에 넣기** 순서를 가정했습니다. 다른 방식이면 등록 화면 순서를 바꿔야 해서 미리 알려 주세요.
-
-### 응답 (201)
-등록 직후 상세 화면으로 이동하므로, **상세 응답(4번)과 같은 모양**을 돌려주면 다시 조회하지 않아도 됩니다.
-
-## 3. 작품 목록·검색 — `GET /api/v1/artworks`
-
-### 요청 (쿼리)
-
-```
-GET /api/v1/artworks?keyword=산수&format=HANGING_SCROLL&status=IN_STORAGE&page=0&size=20
-```
-
-| 조건 | 뜻 | 비고 |
+| 시안의 칸 | 명세 | 요청 |
 | --- | --- | --- |
-| `keyword` | 검색어 | 작품명·작가·소장품번호에서 찾기 |
-| `format` | 형태 필터 | 선택 |
-| `status` | 상태 필터 | 선택 |
-| `page`, `size` | 쪽 번호, 한 쪽 개수 | 0부터 시작, 기본 20개 제안 (Spring 기본 방식에 맞춤) |
+| 작품명, 작가, 시대, 가로, 세로 | `title`, `artist`, `era`, `widthCm`, `heightCm` | 그대로 사용 |
+| 소장번호 | `managementNumber` | 그대로 사용 |
+| 비고 | `description` | 그대로 사용 |
+| 재질 | `material` (`PAPER`, `SILK`, `OTHER`) | 자유 입력으로 변경 |
+| 형태 | 없음 | `format` 추가 |
+| 소장 위치 | 없음 | `location` 추가 (선택) |
+| 입고일 | 없음 | `receivedAt` 추가 (선택, `2024-03-12`) |
 
-### 응답 (200)
+- 응답에 `artworkCode`를 추가해 주세요. 등록 완료 창에 보여 줍니다.
+- 완료 창의 저장 상태와 파일 해시는 `POST /files` 응답의 `storage`와 `sha256`을 쓰겠습니다.
+- 소장번호 중복은 명세의 `409 DUPLICATE_MANAGEMENT_NUMBER`로 처리하겠습니다. `docs/api/common-response.md`의 오류 코드 표에는 아직 없습니다.
+
+## 3. 작품 목록·검색: `GET /api/v1/artworks`
+
+**검색 조건**
+- `keyword`: 작품명·작가명에 더해 작품 ID와 소장번호에서도 찾기
+- `status`: 5번 코드표의 5개 상태
+
+**응답에 추가할 필드**
+
+| 필드 | 화면에서 쓰는 곳 |
+| --- | --- |
+| `artworkCode` | '작품 ID' 칸 |
+| `material`, `widthCm`, `heightCm` | '재질' 칸과 고른 작품의 크기. 상세에 있는 필드를 목록에도 추가 |
+| `loan` | 고른 작품의 대여처와 대여 기간. 진행 중인 대여가 없으면 `null` |
+| `nextTask` | '다음 할 일'. 없으면 `null` |
+| `chainValid` | `false`면 상태 대신 빨간 '해시 불일치' 표시. 이력 연속성 검증 API와 같은 값 |
+| `thumbnailWidth`, `thumbnailHeight` | 사진 자리 잡기 |
+| `statusCounts` | '대여 중 4' 같은 분류 버튼. 검색어는 반영하고, 고른 상태는 반영하지 않은 개수 |
 
 ```json
 {
   "items": [
     {
-      "id": 1,
-      "accessionNumber": "OG-2026-001",
-      "title": "추경산수도",
-      "artist": "작자 미상",
-      "period": "조선 후기",
-      "format": "HANGING_SCROLL",
-      "status": "IN_STORAGE",
-      "image": {
-        "url": "https://.../thumb/1.jpg",
-        "width": 600,
-        "height": 1800
-      }
+      "artworkId": 1,
+      "artworkCode": "OG-2024-0012",
+      "title": "광포도",
+      "artist": "미상",
+      "era": "조선 19세기",
+      "material": "지본수묵담채",
+      "widthCm": 56.1,
+      "heightCm": 112.9,
+      "thumbnailUrl": "https://...",
+      "thumbnailWidth": 669,
+      "thumbnailHeight": 1557,
+      "status": "CHECKING_RETURN",
+      "chainValid": true,
+      "lastRecordAt": "2026-11-02T10:00:00+09:00",
+      "loan": {
+        "loanId": 4,
+        "borrowerInstitution": { "institutionId": 2, "name": "가온미술관" },
+        "startDate": "2026-11-02",
+        "endDate": "2026-12-18"
+      },
+      "nextTask": { "type": "UPLOAD_RETURN_PHOTO", "loanId": 4, "reportId": null }
     }
   ],
   "page": 0,
-  "size": 20,
-  "totalElements": 5,
-  "totalPages": 1
+  "size": 10,
+  "totalElements": 128,
+  "totalPages": 13,
+  "statusCounts": {
+    "IN_STORAGE": 117,
+    "PREPARING_LOAN": 3,
+    "ON_LOAN": 4,
+    "CHECKING_RETURN": 2,
+    "IN_TREATMENT": 2
+  }
 }
 ```
 
-- ✅ **꼭 필요: 이미지의 원본 가로·세로 픽셀(`width`, `height`)**
-  족자(세로로 긺)와 두루마리·병풍(가로로 긺)을 잘리거나 찌그러지지 않게 보여 주려면, 이미지를 받기 전에 비율을 알아야 자리를 미리 잡을 수 있습니다.
-- 목록에서는 작은 이미지(썸네일) 주소가 있으면 좋습니다. 없으면 원본 주소도 괜찮습니다.
-- 이미지가 없는 작품은 `"image": null`.
+## 4. 작품 상세와 이력
 
-## 4. 작품 상세 — `GET /api/v1/artworks/{artworkId}`
+**`GET /api/v1/artworks/{artworkId}`에 추가할 필드**
 
-### 응답 (200)
+| 필드 | 화면에서 쓰는 곳 |
+| --- | --- |
+| `artworkCode`, `format`, `location`, `receivedAt` | 기본 정보 |
+| `nextTask` | '반입 후 점검 필요' 같은 안내 |
+| `latestConditionReport.inspectedAt` | '최근 점검' 날짜 |
+| `photos` | 기준 사진, 반출 전, 반입 후 사진. 항목마다 `reportType`, `inspectedAt`, `url`, `width`, `height` |
 
-```json
-{
-  "id": 1,
-  "accessionNumber": "OG-2026-001",
-  "title": "추경산수도",
-  "artist": "작자 미상",
-  "period": "조선 후기",
-  "format": "HANGING_SCROLL",
-  "status": "IN_STORAGE",
-  "material": "종이에 수묵담채",
-  "heightCm": 120,
-  "widthCm": 40,
-  "location": "수장고 A-3",
-  "description": "가을 산과 계곡을 세로로 긴 화면에 담은 산수화.",
-  "image": {
-    "url": "https://.../original/1.jpg",
-    "width": 600,
-    "height": 1800
-  },
-  "institution": {
-    "id": 1,
-    "name": "온결미술관"
-  },
-  "artworkIdOnchain": "0x3f...a1",
-  "createdAt": "2026-12-29T10:00:00+09:00",
-  "updatedAt": "2026-12-29T10:00:00+09:00"
-}
-```
+- 손상 비율은 `damageSummary`의 `areaRatio`를 더해 `4.1%`처럼 보여 주겠습니다. 전체 비율을 따로 주시면 그 값을 쓰겠습니다.
 
-- `artworkIdOnchain`은 나중에 검증 화면에서 체인을 조회할 때 쓰려고 넣었습니다.
-- 이력 타임라인은 `GET /artworks/{artworkId}/history`에서 따로 받는다고 가정했습니다. (이번 합의 범위 밖)
+**`GET /api/v1/artworks/{artworkId}/history`에 추가할 필드**
+
+| 필드 | 화면에서 쓰는 곳 |
+| --- | --- |
+| `summary` | 기록마다 한 줄 설명 (예: `박락 2곳 신규, 손상 3.2% → 4.1%`) |
+
+- 확정된 기록만 받는 것은 시안과 같습니다. 확정 전 일은 `nextTask`로 보여 줍니다.
+- '검증됨' 표시는 `GET /artworks/{artworkId}/verification`의 `onChain`과 `linkValid`를 쓰겠습니다.
 
 ## 5. 코드표 제안
 
+**작품 상태 (`status`)**
+
+| 코드 | 화면 표시 | 명세 |
+| --- | --- | --- |
+| `IN_STORAGE` | 수장 중 | 있음 |
+| `PREPARING_LOAN` | 반출 준비 | 추가 |
+| `ON_LOAN` | 대여 중 | 있음 |
+| `CHECKING_RETURN` | 반입 확인 (돌아왔지만 점검이 끝나지 않음) | 추가 |
+| `IN_TREATMENT` | 보존처리 중 | 추가 |
+
 **형태 (`format`)**
 
-| 코드 | 화면 표시 |
-| --- | --- |
-| `HANGING_SCROLL` | 족자 |
-| `HANDSCROLL` | 두루마리 |
-| `FOLDING_SCREEN` | 병풍 |
-| `ALBUM` | 화첩 |
-| `FRAMED` | 액자 |
-| `OTHER` | 기타 |
+`HANGING_SCROLL` 족자, `HANDSCROLL` 두루마리, `FOLDING_SCREEN` 병풍, `ALBUM` 화첩, `OTHER` 기타
 
-**상태 (`status`)** — 기획 문서의 "전시, 보존처리 중, 반출·대여"에 보관을 더했습니다.
+**다음 할 일 (`nextTask.type`)**
 
 | 코드 | 화면 표시 |
 | --- | --- |
-| `IN_STORAGE` | 보관 |
-| `ON_DISPLAY` | 전시 |
-| `IN_TREATMENT` | 보존처리 중 |
-| `ON_LOAN` | 반출·대여 |
+| `CONFIRM_CONDITIONS` | 대여 조건 확정 |
+| `WRITE_REPORT` | 리포트 작성 |
+| `REVIEW_REPORT` | 리포트 검토 |
+| `UPLOAD_RETURN_PHOTO` | 반입 후 사진 등록 |
+| `CONFIRM_REPORT` | 리포트 서명 |
+| `VERIFY_RECORD` | 기록 검증 |
 
-## 6. 에러 응답 제안
-
-모든 에러를 같은 모양으로 주면, 프론트는 에러 처리 코드를 하나만 만들면 됩니다.
-
-```json
-{
-  "code": "VALIDATION_FAILED",
-  "message": "입력값을 확인해 주세요.",
-  "fieldErrors": [
-    { "field": "title", "message": "작품명은 필수입니다." }
-  ]
-}
-```
-
-| HTTP | `code` 예시 | 화면에서 하는 일 |
-| --- | --- | --- |
-| 400 | `VALIDATION_FAILED` | `fieldErrors`의 칸 아래에 메시지 표시 |
-| 401 | `UNAUTHENTICATED` | 로그인 화면으로 이동 |
-| 403 | `FORBIDDEN` | "권한이 없습니다" 안내 (다른 기관 작품 등) |
-| 404 | `ARTWORK_NOT_FOUND` | "작품을 찾을 수 없습니다" 화면 |
-| 409 | `DUPLICATE_ACCESSION_NUMBER` | 소장품번호 칸 아래에 "이미 등록된 번호" 표시 |
-
-- `fieldErrors`는 400일 때만 있고, 나머지는 `null`이어도 됩니다.
-- 409도 `fieldErrors`에 `accessionNumber`를 넣어 주면 해당 칸에 바로 표시할 수 있습니다.
-
-## 7. 회의에서 정하고 싶은 것
-
-1. **이미지 주소 방식**: `<img src="...">` 태그는 로그인 토큰(Authorization 헤더)을 보낼 수 없습니다. 이미지 주소가 로그인이 필요한 API라면, 미리 서명된 주소(S3 presigned URL)처럼 토큰 없이 열리는 주소가 필요합니다.
-2. **대표 이미지 등록 순서**: `POST /files` → 파일 ID를 등록 요청에 넣기, 이 방식이 맞는지.
-3. **형태·상태 코드표**: 위 코드로 괜찮은지, 더 필요한 값이 있는지.
-4. **작가 미상 처리**: "작자 미상" 문자열로 둘지 `null`로 둘지.
-5. **페이지 나누기**: `page`를 0부터 시작하는 Spring 방식으로 할지.
-6. **에러 모양**: 6번 형식으로 통일해도 되는지.
-7. **기능 번호**: GitHub Issue 기준(작품 관리 = F1)으로 통일해도 되는지. 기획 문서에는 작품 등록이 F3로 되어 있습니다.
-
-## 참고: 지금 프론트 mock과 다른 점
-합의가 끝나면 프론트의 가정(`frontend/src/types/`)을 이 문서 기준으로 고칩니다.
-- `managementNumber` → `accessionNumber` (소장품번호)
-- 상태에 `ON_DISPLAY`(전시) 추가, 소장 위치(`location`) 추가
-- 목록 응답에 페이지 정보(`page`, `size`, `totalElements`, `totalPages`) 추가
+합의가 끝나면 프론트의 `src/types/`와 `src/api/client.ts`를 명세와 이 문서에 맞춰 고치겠습니다.
