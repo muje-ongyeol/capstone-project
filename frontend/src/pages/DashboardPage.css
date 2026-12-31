@@ -27,10 +27,6 @@
 }
 
 .dashboard__more {
-  width: 300px;
-  max-width: 100%;
-  height: auto;
+  max-width: 300px;
   margin-top: 20px;
-  padding: 8px 16px;
-  font-size: 17px;
 }

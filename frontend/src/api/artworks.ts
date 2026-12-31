@@ -14,11 +14,13 @@ export function getArtworks(
 ): Promise<ArtworkListResponse> {
   if (USE_MOCK) return mockResponse(() => searchArtworks(params))
 
-  // 검색 조건을 주소 뒤에 붙입니다. 예: /artworks?keyword=산수&format=HANDSCROLL
-  // ⚠️ 가정한 부분: 조건 이름(keyword, format)
+  // 검색 조건을 주소 뒤에 붙입니다. 예: /artworks?keyword=산수&status=ON_LOAN&page=0
+  // ⚠️ 가정한 부분: 조건 이름(keyword, status, page, size)
   const query = new URLSearchParams()
   if (params.keyword) query.set('keyword', params.keyword)
-  if (params.format) query.set('format', params.format)
+  if (params.status) query.set('status', params.status)
+  if (params.page !== undefined) query.set('page', String(params.page))
+  if (params.size !== undefined) query.set('size', String(params.size))
   return request(query.size > 0 ? `/artworks?${query}` : '/artworks')
 }
 

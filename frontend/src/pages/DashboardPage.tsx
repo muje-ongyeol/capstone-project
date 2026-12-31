@@ -143,7 +143,7 @@ function DashboardContent({ data }: { data: DashboardResponse }) {
           getKey={(item) => item.requestId}
           emptyText="새 대여 요청이 없습니다."
         />
-        <Link to="/loans/new" className="btn btn--secondary dashboard__more">
+        <Link to="/loans/new" className="btn btn--secondary btn--wide dashboard__more">
           대여 등록
         </Link>
       </Section>
@@ -164,7 +164,7 @@ function DashboardContent({ data }: { data: DashboardResponse }) {
           getKey={(loan) => loan.loanId}
           emptyText="대여 중인 작품이 없습니다."
         />
-        <Link to="/loans" className="btn btn--secondary dashboard__more">
+        <Link to="/loans" className="btn btn--secondary btn--wide dashboard__more">
           모든 대여
         </Link>
       </Section>

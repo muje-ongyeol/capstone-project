@@ -1,0 +1,28 @@
+.artwork-preview {
+  flex: 1 1 360px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.artwork-preview h2 {
+  margin: 20px 0 14px;
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 40px;
+  letter-spacing: -0.01em;
+}
+
+.artwork-preview dl {
+  display: grid;
+  grid-template-columns: 108px 1fr;
+  gap: 3px 0;
+  margin: 0 0 22px;
+}
+
+.artwork-preview dt {
+  font-weight: 700;
+}
+
+.artwork-preview dd {
+  margin: 0;
+}

@@ -1,0 +1,141 @@
+/* 03 작품 목록. 값은 A-2 시안 그대로입니다. */
+.artworks .page-title {
+  margin-bottom: 64px;
+}
+
+.artworks__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-bottom: 26px;
+}
+
+.artworks__search {
+  flex: 1 1 300px;
+  display: flex;
+  min-width: 0;
+  max-width: 706px;
+}
+
+.artworks__search input {
+  flex: 1;
+  min-width: 0;
+  height: 52px;
+  padding: 0 16px;
+  border: 1px solid var(--color-line-control);
+  border-right: 0;
+  border-radius: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-size: 18px;
+}
+
+.artworks__search input::placeholder {
+  color: var(--color-muted);
+}
+
+.artworks__search button {
+  flex: none;
+  width: 116px;
+  height: 52px;
+  border: 0;
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+  font-size: 18px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.artworks__search button:hover {
+  background: var(--color-ink-hover);
+}
+
+.artworks__new {
+  flex: 0 1 360px;
+}
+
+/* 상태 버튼과 이전·다음 버튼은 글자만 보입니다. */
+.artworks__filter button,
+.artworks__pages button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-ink);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.artworks__filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-bottom: 40px;
+}
+
+.artworks__filter button[aria-pressed='false']:not(:hover) {
+  color: var(--color-muted);
+}
+
+.artworks__filter button[aria-pressed='true'] {
+  font-weight: 700;
+}
+
+.artworks__empty {
+  margin: 0;
+  color: var(--color-sub);
+}
+
+/* 화면이 좁으면 고른 작품이 표 아래로 내려갑니다. */
+.artworks__content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 48px;
+}
+
+.artworks__list {
+  flex: 999 1 600px;
+  min-width: 0;
+}
+
+/* 작품명 칸 전체가 눌리도록 칸의 위아래 여백까지 버튼을 넓힙니다. */
+.artworks__pick {
+  display: block;
+  width: 100%;
+  margin: -11px 0;
+  padding: 11px 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-ink);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+}
+
+.artworks__pages {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16px;
+  padding: 0 8px;
+}
+
+.artworks__pages div {
+  display: flex;
+  gap: 24px;
+}
+
+.artworks__pages button:disabled {
+  color: var(--color-muted);
+  cursor: default;
+}
+
+.artworks__pages button:not(:disabled):hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}

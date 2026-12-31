@@ -22,6 +22,7 @@
   --color-line-soft: #cfcfcf; /* 메모장 안쪽의 옅은 선 */
   --color-line-control: #8c8c8c; /* 입력칸 테두리 */
   --color-divider: #b5b5b5; /* 기관명과 이름 사이의 세로선 */
+  --color-photo-empty: #cccccc; /* 사진이 없을 때의 회색 칸 */
   --color-hover: #f7f7f7;
   --color-selected: #f2f2f2; /* 고른 줄 바탕 */
 

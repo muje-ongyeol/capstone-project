@@ -30,7 +30,9 @@ export const router = createBrowserRouter([
           { index: true, element: <DashboardPage /> },
           { path: 'artworks', element: <ArtworksPage /> },
           { path: 'loans', element: <LoansPage /> },
-          // 아직 만들지 않은 화면. 대시보드에서 눌렀을 때 '준비 중'을 보여 줍니다.
+          // 아직 만들지 않은 화면. 다른 화면에서 눌렀을 때 '준비 중'을 보여 줍니다.
+          { path: 'artworks/new', element: <PagePlaceholder title="작품 등록" /> },
+          { path: 'artworks/:id', element: <PagePlaceholder title="작품 상세" /> },
           { path: 'loans/new', element: <PagePlaceholder title="대여 등록" /> },
           { path: 'loans/:id', element: <PagePlaceholder title="대여 상세" /> },
           { path: 'loans/:id/return-photo', element: <PagePlaceholder title="반입 후 사진 등록" /> },

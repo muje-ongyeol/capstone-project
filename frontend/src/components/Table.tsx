@@ -15,14 +15,25 @@ interface TableProps<T> {
   rows: T[]
   getKey: (row: T) => string // 줄마다 다른 값 (예: 대여 번호)
   emptyText: string // 줄이 하나도 없을 때 보여 줄 문구
+  selectedKey?: string // 줄을 고를 수 있는 표에서, 지금 고른 줄의 getKey 값
 }
 
-export default function Table<T>({ label, columns, rows, getKey, emptyText }: TableProps<T>) {
+export default function Table<T>({
+  label,
+  columns,
+  rows,
+  getKey,
+  emptyText,
+  selectedKey,
+}: TableProps<T>) {
   if (rows.length === 0) return <p className="table-empty">{emptyText}</p>
 
   return (
     <div className="table-scroll">
-      <table className="table" aria-label={label}>
+      <table
+        className={selectedKey === undefined ? 'table' : 'table table--selectable'}
+        aria-label={label}
+      >
         <thead>
           <tr>
             {columns.map((column) => (
@@ -38,7 +49,10 @@ export default function Table<T>({ label, columns, rows, getKey, emptyText }: Ta
         </thead>
         <tbody>
           {rows.map((row) => (
-            <tr key={getKey(row)}>
+            <tr
+              key={getKey(row)}
+              className={getKey(row) === selectedKey ? 'table__selected' : undefined}
+            >
               {columns.map((column, index) =>
                 index === 0 ? (
                   <th key={column.header} scope="row">

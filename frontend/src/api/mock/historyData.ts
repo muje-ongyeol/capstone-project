@@ -1,4 +1,5 @@
 // 가짜 이력 데이터. 사람, 기관, 수치, 해시 모두 지어낸 것입니다.
+// TODO: 예전 예시 작품의 이력입니다. 작품 상세(05)를 만들 때 시안의 이력으로 바꿉니다.
 import type { ChainRecord, HistoryItem } from '../../types/history.ts'
 
 // 체인 기록처럼 생긴 가짜 값을 만듭니다. 실제 Sepolia에는 없는 값입니다.

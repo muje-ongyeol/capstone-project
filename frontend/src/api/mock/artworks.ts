@@ -3,6 +3,7 @@ import type {
   ArtworkDetail,
   ArtworkListResponse,
   ArtworkSearchParams,
+  ArtworkStatus,
   ArtworkSummary,
 } from '../../types/artwork.ts'
 import type { ArtworkHistoryResponse } from '../../types/history.ts'
@@ -10,25 +11,39 @@ import { ApiError } from '../client.ts'
 import { artworkData } from './artworkData.ts'
 import { historyData } from './historyData.ts'
 
-// 상세 정보에서 목록에 필요한 정보만 골라냅니다.
+// 상세 정보에서 목록에 필요한 정보만 골라냅니다. (상세에만 있는 세 가지를 뺍니다)
 function toSummary(artwork: ArtworkDetail): ArtworkSummary {
-  const { id, managementNumber, title, artist, period, format, status, image } = artwork
-  return { id, managementNumber, title, artist, period, format, status, image }
+  const { institution: _i, description: _d, registeredAt: _r, ...summary } = artwork
+  return summary
 }
 
 export function searchArtworks(params: ArtworkSearchParams): ArtworkListResponse {
   const keyword = (params.keyword ?? '').trim().toLowerCase()
+  const page = params.page ?? 0
+  const size = params.size ?? 10
 
-  const items = artworkData
-    .filter((artwork) => !params.format || artwork.format === params.format)
-    .filter((artwork) =>
-      [artwork.title, artwork.artist, artwork.managementNumber].some((text) =>
-        text.toLowerCase().includes(keyword),
-      ),
-    )
-    .map(toSummary)
+  const found = artworkData.filter((artwork) =>
+    [artwork.title, artwork.artworkCode, artwork.accessionNumber].some((text) =>
+      text.toLowerCase().includes(keyword),
+    ),
+  )
+  const countOf = (status: ArtworkStatus) => found.filter((item) => item.status === status).length
+  const filtered = found.filter((item) => !params.status || item.status === params.status)
 
-  return { items, totalCount: items.length }
+  return {
+    items: filtered.slice(page * size, (page + 1) * size).map(toSummary),
+    page,
+    size,
+    totalElements: filtered.length,
+    totalPages: Math.ceil(filtered.length / size),
+    statusCounts: {
+      IN_STORAGE: countOf('IN_STORAGE'),
+      PREPARING_LOAN: countOf('PREPARING_LOAN'),
+      ON_LOAN: countOf('ON_LOAN'),
+      CHECKING_RETURN: countOf('CHECKING_RETURN'),
+      IN_TREATMENT: countOf('IN_TREATMENT'),
+    },
+  }
 }
 
 export function findArtwork(artworkId: string): ArtworkDetail {
