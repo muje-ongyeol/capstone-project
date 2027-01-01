@@ -1,0 +1,76 @@
+{
+  "modelVersion": "damage-seg-v0.1.0",
+  "imageWidth": 1920,
+  "imageHeight": 1080,
+  "artworkArea": 1500000,
+  "regions": [
+    {
+      "regionKey": "R001",
+      "type": "TEAR",
+      "confidence": 0.952,
+      "areaPixels": 18000,
+      "areaRatio": 1.2,
+      "bbox": {
+        "x": 320,
+        "y": 180,
+        "width": 150,
+        "height": 240
+      },
+      "maskPngBase64": "<BASE64_ENCODED_PNG>"
+    },
+    {
+      "regionKey": "R002",
+      "type": "FLAKING",
+      "confidence": 0.918,
+      "areaPixels": 12000,
+      "areaRatio": 0.8,
+      "bbox": {
+        "x": 850,
+        "y": 420,
+        "width": 180,
+        "height": 120
+      },
+      "maskPngBase64": "<BASE64_ENCODED_PNG>"
+    },
+    {
+      "regionKey": "R003",
+      "type": "DISCOLORATION",
+      "confidence": 0.876,
+      "areaPixels": 34500,
+      "areaRatio": 2.3,
+      "bbox": {
+        "x": 1200,
+        "y": 600,
+        "width": 250,
+        "height": 200
+      },
+      "maskPngBase64": "<BASE64_ENCODED_PNG>"
+    }
+  ],
+  "summary": {
+    "totalRegionCount": 3,
+    "totalDamageRatio": 4.3,
+    "byType": [
+      {
+        "type": "FLAKING",
+        "count": 1,
+        "areaRatio": 0.8
+      },
+      {
+        "type": "TEAR",
+        "count": 1,
+        "areaRatio": 1.2
+      },
+      {
+        "type": "DISCOLORATION",
+        "count": 1,
+        "areaRatio": 2.3
+      },
+      {
+        "type": "OTHER",
+        "count": 0,
+        "areaRatio": 0.0
+      }
+    ]
+  }
+}
