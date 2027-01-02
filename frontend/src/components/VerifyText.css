@@ -1,0 +1,24 @@
+.verify-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-verified);
+  font-weight: 500;
+  vertical-align: bottom;
+  white-space: nowrap;
+}
+
+.verify-text--bad {
+  color: var(--color-danger);
+}
+
+.verify-text svg {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}

@@ -9,6 +9,21 @@ export type ReportType =
   | 'LOAN_RETURN_BEFORE'
   | 'LOAN_RETURN_AFTER'
 
+export const REPORT_TYPE_LABEL: Record<ReportType, string> = {
+  INTAKE: '입고',
+  PERIODIC: '정기 점검',
+  DAMAGE: '손상 발생',
+  LOAN_OUT_BEFORE: '반출 전',
+  LOAN_IN_AFTER: '인수 확인',
+  LOAN_RETURN_BEFORE: '반납 전',
+  LOAN_RETURN_AFTER: '반납 후',
+}
+
+// 예: 반출 전 리포트
+export function reportTitle(type: ReportType) {
+  return `${REPORT_TYPE_LABEL[type]} 리포트`
+}
+
 export type DamageType = 'FLAKING' | 'TEAR' | 'DISCOLORATION' | 'OTHER'
 
 // 화면에는 이 순서대로 보여 줍니다.

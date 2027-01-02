@@ -8,9 +8,16 @@ import type {
   CreateArtworkRequest,
   CreateArtworkResponse,
 } from '../../types/artwork.ts'
+import type {
+  ArtworkVerification,
+  HistoryResponse,
+  HistorySearchParams,
+  RecordType,
+} from '../../types/history.ts'
 import { ApiError } from '../client.ts'
 import { artworkData, type MockArtwork } from './artworkData.ts'
 import { findFileUrl } from './files.ts'
+import { getHistoryRecords } from './historyData.ts'
 
 // 목록에 필요한 정보만 골라냅니다.
 function toSummary(artwork: MockArtwork): ArtworkSummary {
@@ -40,11 +47,53 @@ export function searchArtworks(params: ArtworkSearchParams): ArtworkListResponse
   }
 }
 
-export function findArtwork(artworkId: number): ArtworkDetail {
+function getMockArtwork(artworkId: number): MockArtwork {
   const artwork = artworkData.find((item) => item.artworkId === artworkId)
   if (!artwork) throw new ApiError(404, 'ARTWORK_NOT_FOUND', '작품을 찾을 수 없습니다.')
-  const { lastRecordAt: _, ...detail } = artwork // 상세 응답에는 없는 값
+  return artwork
+}
+
+export function findArtwork(artworkId: number): ArtworkDetail {
+  const { lastRecordAt: _, ...detail } = getMockArtwork(artworkId) // 상세 응답에는 없는 값
   return detail
+}
+
+export function findHistory(artworkId: number, params: HistorySearchParams): HistoryResponse {
+  const records = getHistoryRecords(getMockArtwork(artworkId))
+  const page = params.page ?? 0
+  const size = params.size ?? 20
+  const countOf = (type: RecordType) => records.filter((item) => item.recordType === type).length
+  const filtered = records.filter(
+    (item) => !params.recordType || item.recordType === params.recordType,
+  )
+
+  return {
+    items: filtered.slice(page * size, (page + 1) * size),
+    page,
+    size,
+    totalElements: filtered.length,
+    totalPages: Math.ceil(filtered.length / size),
+    recordTypeCounts: {
+      CONDITION_REPORT: countOf('CONDITION_REPORT'),
+      INVESTIGATION: countOf('INVESTIGATION'),
+      TREATMENT: countOf('TREATMENT'),
+      LOAN: countOf('LOAN'),
+    },
+  }
+}
+
+// 각 기록의 앞 기록 해시가 실제 앞 기록과 같은지 봅니다.
+export function verifyHistory(artworkId: number): ArtworkVerification {
+  const records = getHistoryRecords(getMockArtwork(artworkId))
+  const broken = records.findLast(
+    (record, index) => record.prevRecordHash !== (records[index + 1]?.recordHash ?? null),
+  )
+  return {
+    artworkId,
+    recordCount: records.length,
+    chainValid: !broken,
+    brokenAtRecordId: broken?.recordId ?? null,
+  }
 }
 
 // 새로 등록한 작품은 새로고침하면 사라집니다.
