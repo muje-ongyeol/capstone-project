@@ -1,0 +1,38 @@
+name: Security CI
+
+# paths 필터를 넣지 않는 이유는 backend-ci.yml 참고
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  gitleaks:
+    name: Gitleaks secret scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    # gitleaks-action은 조직 레포에서 라이선스 키가 필요해 공식 실행 파일을 직접 사용한다.
+    # 버전을 올릴 때는 릴리스의 checksums.txt에서 SHA256도 함께 바꾼다.
+    env:
+      GITLEAKS_VERSION: 8.30.1
+      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # 지운 파일도 Git 기록에 남으므로 전체 커밋을 검사한다
+
+      - name: Install gitleaks
+        run: |
+          curl -sSfL -o gitleaks.tar.gz \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  gitleaks.tar.gz" | sha256sum --check
+          tar -xzf gitleaks.tar.gz -C "$RUNNER_TEMP" gitleaks
+
+      - name: Scan git history
+        run: '"$RUNNER_TEMP/gitleaks" git --redact --verbose .'

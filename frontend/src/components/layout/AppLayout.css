@@ -17,6 +17,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0 16px;
+  min-height: 78px;
 }
 
 /* 로고 칸과 사용자 칸의 폭이 같아서 메뉴가 정확히 가운데에 옵니다. */
@@ -41,9 +42,8 @@
   width: fit-content; /* 글자 부분만 눌리게 */
   align-items: baseline;
   gap: 12px;
-  font-family: var(--font-logo);
   font-size: 28px;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
 }
 
@@ -61,9 +61,15 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
+  align-self: stretch; /* 하위 메뉴가 상단 메뉴 바로 아래에 붙게 */
+  margin: 0 -32px; /* 양 끝 칸의 바깥 여백은 자리를 차지하지 않게 */
+}
+
+.app-nav__item {
+  position: relative;
+  display: flex;
   align-items: center;
-  gap: 8px 64px;
-  padding: 24px 0;
+  padding: 0 32px;
 }
 
 .app-nav a {
@@ -72,6 +78,7 @@
   text-decoration: none;
   text-decoration-thickness: 2px;
   text-underline-offset: 8px;
+  white-space: nowrap;
 }
 
 .app-nav a:hover,
@@ -81,6 +88,43 @@
 
 .app-nav a.active {
   font-weight: 700;
+}
+
+/* '대여' 아래에 열리는 검은 하위 메뉴 */
+.app-subnav {
+  position: absolute;
+  z-index: 30;
+  top: 100%;
+  left: 50%;
+  display: flex;
+  gap: 32px;
+  width: max-content;
+  padding: 14px 28px;
+  background: var(--color-ink);
+  transform: translateX(-50%);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+
+.app-subnav--open {
+  visibility: visible;
+  opacity: 1;
+}
+
+.app-subnav a {
+  color: var(--color-on-ink);
+  font-size: 17px;
+}
+
+.app-subnav a:focus-visible {
+  outline-color: var(--color-on-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-subnav {
+    transition: none;
+  }
 }
 
 .app-header__user {
@@ -107,7 +151,13 @@
 /* 좁은 화면(휴대폰)에서는 메뉴 사이 간격을 줄입니다. */
 @media (max-width: 700px) {
   .app-nav {
-    gap: 8px 28px;
-    padding: 8px 0 16px;
+    position: relative;
+    margin: 0;
+  }
+
+  /* 하위 메뉴가 화면 밖으로 나가지 않게 '대여'가 아니라 메뉴 전체의 가운데에 엽니다. */
+  .app-nav__item {
+    position: static;
+    padding: 8px 14px 16px;
   }
 }
