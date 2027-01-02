@@ -4,6 +4,7 @@ import { createBrowserRouter } from 'react-router'
 import RequireLogin from './auth/RequireLogin.tsx'
 import AppLayout from './components/layout/AppLayout.tsx'
 import PagePlaceholder from './components/layout/PagePlaceholder.tsx'
+import ArtworkNewPage from './pages/ArtworkNewPage.tsx'
 import ArtworksPage from './pages/ArtworksPage.tsx'
 import BorrowedPage from './pages/BorrowedPage.tsx'
 import DashboardPage from './pages/DashboardPage.tsx'
@@ -30,10 +31,14 @@ export const router = createBrowserRouter([
           // index: 첫 주소(/)에서 보여 줄 화면
           { index: true, element: <DashboardPage /> },
           { path: 'artworks', element: <ArtworksPage /> },
+          { path: 'artworks/new', element: <ArtworkNewPage /> },
           { path: 'loans', element: <LoansPage /> }, // 빌려준 작품
           { path: 'borrowed', element: <BorrowedPage /> }, // 빌린 작품
           // 아직 만들지 않은 화면. 대시보드에서 눌렀을 때 '준비 중'을 보여 줍니다.
-          { path: 'artworks/new', element: <PagePlaceholder parent="작품" title="작품 등록" /> },
+          {
+            path: 'artworks/:artworkId/reports/new',
+            element: <PagePlaceholder parent="작품" title="컨디션 리포트 작성" />,
+          },
           { path: 'artworks/:artworkId', element: <PagePlaceholder parent="작품" title="작품 상세" /> },
           { path: 'loans/new', element: <PagePlaceholder title="대여 등록" /> },
           { path: 'loans/:id', element: <PagePlaceholder title="대여 상세" /> },

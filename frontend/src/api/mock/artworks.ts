@@ -5,9 +5,12 @@ import type {
   ArtworkSearchParams,
   ArtworkStatus,
   ArtworkSummary,
+  CreateArtworkRequest,
+  CreateArtworkResponse,
 } from '../../types/artwork.ts'
 import { ApiError } from '../client.ts'
 import { artworkData, type MockArtwork } from './artworkData.ts'
+import { findFileUrl } from './files.ts'
 
 // 목록에 필요한 정보만 골라냅니다.
 function toSummary(artwork: MockArtwork): ArtworkSummary {
@@ -39,7 +42,34 @@ export function searchArtworks(params: ArtworkSearchParams): ArtworkListResponse
 
 export function findArtwork(artworkId: number): ArtworkDetail {
   const artwork = artworkData.find((item) => item.artworkId === artworkId)
-  if (!artwork) throw new ApiError(404, '작품을 찾을 수 없습니다.')
+  if (!artwork) throw new ApiError(404, 'ARTWORK_NOT_FOUND', '작품을 찾을 수 없습니다.')
   const { lastRecordAt: _, ...detail } = artwork // 상세 응답에는 없는 값
   return detail
+}
+
+// 새로 등록한 작품은 새로고침하면 사라집니다.
+export function addArtwork(body: CreateArtworkRequest): CreateArtworkResponse {
+  if (artworkData.some((item) => item.managementNumber === body.managementNumber)) {
+    throw new ApiError(409, 'DUPLICATE_MANAGEMENT_NUMBER', '이미 등록된 소장품 번호입니다.')
+  }
+
+  const artworkId = Math.max(...artworkData.map((item) => item.artworkId)) + 1
+  artworkData.unshift({
+    artworkId,
+    title: body.title,
+    managementNumber: body.managementNumber,
+    category: body.category,
+    material: body.material ?? null,
+    artist: body.artist ?? null,
+    era: body.era ?? null,
+    widthCm: body.widthCm ?? null,
+    heightCm: body.heightCm ?? null,
+    description: body.description ?? null,
+    thumbnailUrl: findFileUrl(body.thumbnailFileId),
+    status: 'IN_STORAGE',
+    lastRecordAt: null,
+    latestConditionReport: null,
+    recordCount: 0,
+  })
+  return { artworkId, createdAt: new Date().toISOString() }
 }

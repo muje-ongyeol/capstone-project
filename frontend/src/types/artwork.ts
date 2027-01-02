@@ -61,3 +61,22 @@ export interface ArtworkListResponse extends Page<ArtworkSummary> {
   // 상태별 개수. 검색어는 반영하고, 고른 상태는 반영하지 않습니다.
   statusCounts: Record<ArtworkStatus, number>
 }
+
+// 등록할 때 보내는 정보. 작품명, 소장품 번호, 분류만 꼭 있어야 합니다.
+export interface CreateArtworkRequest {
+  title: string
+  managementNumber: string
+  category: ArtworkCategory
+  material?: ArtworkMaterial
+  artist?: string
+  era?: string
+  widthCm?: number
+  heightCm?: number
+  description?: string
+  thumbnailFileId?: number // 대표 사진. 파일 업로드로 받은 번호
+}
+
+export interface CreateArtworkResponse {
+  artworkId: number
+  createdAt: string
+}

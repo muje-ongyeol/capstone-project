@@ -3,9 +3,11 @@ import type {
   ArtworkDetail,
   ArtworkListResponse,
   ArtworkSearchParams,
+  CreateArtworkRequest,
+  CreateArtworkResponse,
 } from '../types/artwork.ts'
-import { USE_MOCK, mockResponse, notReady, request } from './client.ts'
-import { findArtwork, searchArtworks } from './mock/artworks.ts'
+import { USE_MOCK, mockResponse, request } from './client.ts'
+import { addArtwork, findArtwork, searchArtworks } from './mock/artworks.ts'
 
 // GET /artworks : 작품 목록·검색
 export function getArtworks(params: ArtworkSearchParams = {}): Promise<ArtworkListResponse> {
@@ -26,7 +28,12 @@ export function getArtwork(artworkId: number): Promise<ArtworkDetail> {
   return request(`/artworks/${artworkId}`)
 }
 
-// POST /artworks : 작품 등록 (틀만)
-export function createArtwork() {
-  return notReady('POST /artworks')
+// POST /artworks : 작품 등록
+export function createArtwork(body: CreateArtworkRequest): Promise<CreateArtworkResponse> {
+  if (USE_MOCK) return mockResponse(() => addArtwork(body))
+  return request('/artworks', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  })
 }
