@@ -17,8 +17,8 @@ export function getLoanTaskPath({ action, loanId, reportId }: LoanTask) {
     case 'REVIEW_REPORT':
       return `/reports/${reportId}/review`
     case 'UPLOAD_RETURN_PHOTO':
-      return `/loans/${loanId}/return-photo`
+      return `/loans/${loanId}/reports/after/photo`
     case 'SIGN_COMPARISON':
-      return `/loans/${loanId}/compare`
+      return `/reports/${reportId}/compare`
   }
 }

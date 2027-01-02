@@ -17,6 +17,13 @@ export function daysBetween(from: string, to: string) {
   return Math.round((Date.parse(to) - Date.parse(from)) / DAY_MS)
 }
 
+// 남은 날: 23일 / 오늘 / 3일 지남
+export function formatDaysLeft(today: string, date: string) {
+  const days = daysBetween(today, date)
+  if (days === 0) return '오늘'
+  return days > 0 ? `${days}일` : `${-days}일 지남`
+}
+
 // 가까운 날은 오늘·어제, 나머지는 12월 19일
 export function formatRecentDate(date: string, today: string) {
   const daysAgo = daysBetween(date, today)

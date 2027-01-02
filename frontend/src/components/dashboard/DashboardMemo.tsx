@@ -39,6 +39,7 @@ export default function DashboardMemo({ initialTodos, initialNotices, today }: D
         <h2>할 일 {todos.filter((todo) => !todo.done).length}</h2>
         <div className="memo__body">
           <ul>
+            {todos.length === 0 && <li className="memo__empty">할 일이 없습니다.</li>}
             {todos.map((todo) => (
               <li key={todo.id} className={todo.done ? 'memo__todo memo__todo--done' : 'memo__todo'}>
                 <input
@@ -77,6 +78,7 @@ export default function DashboardMemo({ initialTodos, initialNotices, today }: D
         <h2>알림 {notices.filter((notice) => !notice.read).length}</h2>
         <div className="memo__body">
           <ul>
+            {notices.length === 0 && <li className="memo__empty">알림이 없습니다.</li>}
             {notices.map((notice) => (
               <li key={notice.id}>
                 {/* 누르면 읽은 알림으로 바뀝니다. */}

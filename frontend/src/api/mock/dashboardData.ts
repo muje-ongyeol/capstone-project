@@ -3,7 +3,7 @@ import type { DashboardResponse, LoanTask } from '../../types/dashboard.ts'
 
 const tasks = {
   gwangpo: { action: 'UPLOAD_RETURN_PHOTO', loanId: 'loan-001' },
-  noan: { action: 'SIGN_COMPARISON', loanId: 'loan-002' },
+  noan: { action: 'SIGN_COMPARISON', loanId: 'loan-002', reportId: 'report-002' },
   hagyeong: { action: 'CONFIRM_TERMS', loanId: 'loan-003' },
   chochung: { action: 'WRITE_REPORT', loanId: 'loan-004', reportId: 'report-004' },
   mukjuk: { action: 'REVIEW_REPORT', loanId: 'loan-005', reportId: 'report-005' },
@@ -12,7 +12,7 @@ const tasks = {
 export const dashboardData: DashboardResponse = {
   today: '2026-12-23', // 시안의 기준일. 실제 오늘 날짜가 아닙니다.
   todos: [
-    { id: 'todo-1', label: '광포도 반입 후 사진 등록', task: tasks.gwangpo, done: false },
+    { id: 'todo-1', label: '광포도 반납 후 사진 등록', task: tasks.gwangpo, done: false },
     { id: 'todo-2', label: '노안도 리포트 서명', task: tasks.noan, done: false },
     { id: 'todo-3', label: '하경산수도 대여 조건 확정', task: tasks.hagyeong, done: false },
     { id: 'todo-4', label: '초충도 리포트 작성', task: tasks.chochung, done: false },
@@ -21,18 +21,18 @@ export const dashboardData: DashboardResponse = {
   notices: [
     { id: 'notice-1', label: '매화도 대여 요청, 다솔박물관', date: '2026-12-22', read: false },
     { id: 'notice-2', label: '화조도 대여 요청, 누리미술관', date: '2026-12-19', read: false },
-    { id: 'notice-3', label: '광포도 반납, 가온미술관', date: '2026-12-18', read: true },
+    { id: 'notice-3', label: '광포도 반납, 누리미술관', date: '2026-12-18', read: true },
     { id: 'notice-4', label: '노안도 반납, 다솔박물관', date: '2026-12-13', read: true },
   ],
   preparing: [
     {
       loanId: 'loan-003',
       artworkTitle: '하경산수도',
-      borrower: '가온미술관',
+      borrower: '누리미술관',
       startDate: '2027-01-15',
       endDate: '2027-03-14',
       task: tasks.hagyeong,
-      note: '운송 진동 기준 직접 입력',
+      note: 'AI 초안 검토 필요',
     },
     {
       loanId: 'loan-004',
@@ -57,11 +57,12 @@ export const dashboardData: DashboardResponse = {
     {
       loanId: 'loan-001',
       artworkTitle: '광포도',
-      borrower: '가온미술관',
+      borrower: '누리미술관',
       startDate: '2026-11-02',
       endDate: '2026-12-18',
+      returnedAt: '2026-12-18',
       task: tasks.gwangpo,
-      note: '반입 후 사진 없음',
+      note: '반납 후 사진 없음',
     },
     {
       loanId: 'loan-002',
@@ -69,6 +70,7 @@ export const dashboardData: DashboardResponse = {
       borrower: '다솔박물관',
       startDate: '2026-09-15',
       endDate: '2026-12-13',
+      returnedAt: '2026-12-13',
       task: tasks.noan,
       note: '반출 전과 변화 없음',
     },
@@ -111,7 +113,7 @@ export const dashboardData: DashboardResponse = {
     {
       loanId: 'loan-008',
       artworkTitle: '책가도',
-      borrower: '가온미술관',
+      borrower: '누리미술관',
       startDate: '2026-12-01',
       endDate: '2027-02-28',
     },
