@@ -43,7 +43,6 @@
   --font-sans:
     'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR',
     sans-serif;
-  --font-logo: Hahmlet, 'Noto Serif KR', serif; /* 로고에만 */
   --font-mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; /* 해시·지갑 주소에만 */
 
   /* 크기 */

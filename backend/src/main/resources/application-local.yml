@@ -1,0 +1,21 @@
+# 개인 개발 환경: docker compose로 띄운 DB와 Hardhat에 연결한다
+spring:
+  config:
+    # 레포 최상위의 .env를 읽는다. (backend/ 또는 레포 최상위에서 실행하는 경우 모두 지원)
+    # 같은 이름의 환경변수가 있으면 환경변수가 우선한다.
+    import:
+      - optional:file:../.env[.properties]
+      - optional:file:./.env[.properties]
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/ongyeol}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+
+blockchain:
+  rpc-url: ${RPC_URL:http://localhost:8545}
+  chain-id: ${CHAIN_ID:31337}
+
+logging:
+  level:
+    com.ongyeol: debug
+    org.hibernate.SQL: debug

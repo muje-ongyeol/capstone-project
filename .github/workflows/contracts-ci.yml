@@ -1,0 +1,34 @@
+name: Contracts CI
+
+# paths 필터를 넣지 않는 이유는 backend-ci.yml 참고
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  contracts:
+    name: Hardhat compile and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    defaults:
+      run:
+        working-directory: blockchain
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: blockchain/package-lock.json
+
+      - run: npm ci
+      - run: npx hardhat compile
+      - run: npx hardhat test

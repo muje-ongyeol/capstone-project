@@ -7,13 +7,13 @@ export type LoanAction =
   | 'CONFIRM_TERMS' // 대여 조건 확정
   | 'WRITE_REPORT' // 리포트 작성
   | 'REVIEW_REPORT' // 리포트 검토
-  | 'UPLOAD_RETURN_PHOTO' // 반입 후 사진 등록
+  | 'UPLOAD_RETURN_PHOTO' // 반납 후 사진 등록
   | 'SIGN_COMPARISON' // 비교 결과 확인 후 서명
 
 export interface LoanTask {
   action: LoanAction
   loanId: string
-  reportId?: string // 리포트를 쓰거나 검토하는 일에만 있음
+  reportId?: string // 리포트를 쓰거나 검토·비교하는 일에만 있음
 }
 
 export interface Todo {
@@ -39,10 +39,15 @@ export interface LoanSummary {
   endDate: string
 }
 
-// 반출 준비 중, 반입 후 확인: 할 일이 남아 있는 대여
+// 반출 준비 중, 반납 후 확인: 할 일이 남아 있는 대여
 export interface PendingLoan extends LoanSummary {
   task: LoanTask
   note: string // 참고
+}
+
+// 반납 후 확인
+export interface ReturnedLoan extends PendingLoan {
+  returnedAt: string // 실제로 반납한 날. 예정일(endDate)과 다를 수 있음
 }
 
 export interface LoanRequest {
@@ -60,7 +65,7 @@ export interface DashboardResponse {
   todos: Todo[]
   notices: Notice[]
   preparing: PendingLoan[] // 반출 준비 중
-  returned: PendingLoan[] // 반입 후 확인
+  returned: ReturnedLoan[] // 반납 후 확인
   requests: LoanRequest[] // 새 대여 요청
   onLoan: LoanSummary[] // 대여 중
 }

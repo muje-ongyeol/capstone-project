@@ -5,6 +5,7 @@ import RequireLogin from './auth/RequireLogin.tsx'
 import AppLayout from './components/layout/AppLayout.tsx'
 import PagePlaceholder from './components/layout/PagePlaceholder.tsx'
 import ArtworksPage from './pages/ArtworksPage.tsx'
+import BorrowedPage from './pages/BorrowedPage.tsx'
 import DashboardPage from './pages/DashboardPage.tsx'
 import ErrorPage from './pages/ErrorPage.tsx'
 import LoansPage from './pages/LoansPage.tsx'
@@ -29,15 +30,19 @@ export const router = createBrowserRouter([
           // index: 첫 주소(/)에서 보여 줄 화면
           { index: true, element: <DashboardPage /> },
           { path: 'artworks', element: <ArtworksPage /> },
-          { path: 'loans', element: <LoansPage /> },
-          // 아직 만들지 않은 화면. 다른 화면에서 눌렀을 때 '준비 중'을 보여 줍니다.
-          { path: 'artworks/new', element: <PagePlaceholder title="작품 등록" /> },
-          { path: 'artworks/:id', element: <PagePlaceholder title="작품 상세" /> },
+          { path: 'loans', element: <LoansPage /> }, // 빌려준 작품
+          { path: 'borrowed', element: <BorrowedPage /> }, // 빌린 작품
+          // 아직 만들지 않은 화면. 대시보드에서 눌렀을 때 '준비 중'을 보여 줍니다.
+          { path: 'artworks/new', element: <PagePlaceholder parent="작품" title="작품 등록" /> },
+          { path: 'artworks/:artworkId', element: <PagePlaceholder parent="작품" title="작품 상세" /> },
           { path: 'loans/new', element: <PagePlaceholder title="대여 등록" /> },
           { path: 'loans/:id', element: <PagePlaceholder title="대여 상세" /> },
-          { path: 'loans/:id/return-photo', element: <PagePlaceholder title="반입 후 사진 등록" /> },
-          { path: 'loans/:id/compare', element: <PagePlaceholder title="대여 전·후 비교" /> },
+          {
+            path: 'loans/:id/reports/after/photo',
+            element: <PagePlaceholder title="반납 후 사진 등록" />,
+          },
           { path: 'reports/:id/review', element: <PagePlaceholder title="손상 검토" /> },
+          { path: 'reports/:id/compare', element: <PagePlaceholder title="대여 전·후 비교" /> },
         ],
       },
       { path: 'verify', element: <VerifyPage /> }, // 로그인 없이 쓰는 화면

@@ -13,7 +13,7 @@ import type {
   LoanSummary,
   PendingLoan,
 } from '../types/dashboard.ts'
-import { daysBetween, formatDate, formatPeriod, formatRecentDate } from '../utils/date.ts'
+import { formatDate, formatDaysLeft, formatPeriod, formatRecentDate } from '../utils/date.ts'
 import { getLoanTaskPath, LOAN_ACTION_LABEL } from '../utils/loanTask.ts'
 import './DashboardPage.css'
 
@@ -108,7 +108,7 @@ function DashboardContent({ data }: { data: DashboardResponse }) {
               header: '반출까지',
               width: '11%',
               align: 'right',
-              render: (loan) => `${daysBetween(today, loan.startDate)}일`,
+              render: (loan) => formatDaysLeft(today, loan.startDate),
             },
           ]}
           rows={data.preparing}
@@ -117,16 +117,16 @@ function DashboardContent({ data }: { data: DashboardResponse }) {
         />
       </Section>
 
-      <Section title="반입 후 확인">
+      <Section title="반납 후 확인">
         <Table
-          label="반입 후 확인"
+          label="반납 후 확인"
           columns={[
             ...taskColumns('확인할 것'),
             {
               header: '반납일',
               width: '11%',
               align: 'right',
-              render: (loan) => formatDate(loan.endDate),
+              render: (loan) => formatDate(loan.returnedAt),
             },
           ]}
           rows={data.returned}
@@ -157,7 +157,7 @@ function DashboardContent({ data }: { data: DashboardResponse }) {
               header: '반납까지',
               width: '50%',
               align: 'right',
-              render: (loan) => `${daysBetween(today, loan.endDate)}일`,
+              render: (loan) => formatDaysLeft(today, loan.endDate),
             },
           ]}
           rows={data.onLoan}
