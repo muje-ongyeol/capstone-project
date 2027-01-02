@@ -4,6 +4,6 @@ import type { LoginRequest, LoginResponse } from '../../types/auth.ts'
 import { ApiError } from '../client.ts'
 
 export function checkLogin({ email }: LoginRequest): LoginResponse {
-  if (email === 'fail') throw new ApiError(401, '이메일 또는 비밀번호가 맞지 않습니다.')
+  if (email === 'fail') throw new ApiError(401, 'INVALID_CREDENTIALS', '이메일 또는 비밀번호가 맞지 않습니다.')
   return { user: { name: '김학예', institution: '무제박물관' } }
 }

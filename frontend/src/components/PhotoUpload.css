@@ -1,0 +1,24 @@
+.photo-upload .artwork-photo {
+  height: 467px;
+}
+
+.photo-upload__info {
+  margin-top: 20px;
+}
+
+.photo-upload__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 200px;
+  padding: 20px;
+  border: 1px dashed var(--color-line-control);
+  text-align: center;
+}
+
+.photo-upload__empty span {
+  color: var(--color-sub);
+  font-size: 15px;
+}

@@ -1,0 +1,15 @@
+/* 04 작품 등록. 값은 A-2 시안 그대로입니다. */
+.artwork-new__form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.artwork-new__wide {
+  grid-column: 1 / -1;
+}
+
+.artwork-new__fail {
+  margin: 0 0 24px;
+  color: var(--color-danger);
+}
