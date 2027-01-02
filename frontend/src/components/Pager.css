@@ -1,0 +1,10 @@
+.pager {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.pager span {
+  margin-right: auto;
+}

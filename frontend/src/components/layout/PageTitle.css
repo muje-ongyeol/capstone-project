@@ -1,4 +1,9 @@
 .page-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 32px;
   margin-bottom: 32px;
   font-size: 32px;
   line-height: 45px;
@@ -7,6 +12,21 @@
 
 .page-title__parent {
   color: var(--color-muted);
+}
+
+.page-title__parent a {
+  text-decoration: none;
+}
+
+.page-title__parent a:hover {
+  text-decoration: underline;
+}
+
+.page-title__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
 }
 
 .page-title h1 {

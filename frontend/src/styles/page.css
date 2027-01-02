@@ -1,0 +1,58 @@
+/*
+  여러 화면이 함께 쓰는 배치 (A-2 시안)
+  .page: 화면 전체 / .columns: 두 칸 나누기 / .panel: 위에 검은 선이 있는 구획
+*/
+.page {
+  padding-bottom: 48px;
+  font-size: 16px;
+}
+
+.page .page-title {
+  margin-bottom: 48px;
+}
+
+/* 넓은 칸 + 오른쪽 좁은 칸 */
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 372px;
+  gap: 48px;
+  align-items: start;
+}
+
+/* 왼쪽 좁은 칸 + 넓은 칸 */
+.columns--flip {
+  grid-template-columns: 320px minmax(0, 1fr);
+}
+
+.panel {
+  min-width: 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-line);
+}
+
+/* 한 칸 안에 구획을 위아래로 쌓을 때 */
+.panel-stack {
+  min-width: 0;
+}
+
+.panel-stack > .panel + .panel {
+  margin-top: 48px;
+}
+
+.panel__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  min-height: 42px;
+  margin-bottom: 12px;
+}
+
+.panel__title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 36px;
+  letter-spacing: -0.01em;
+}

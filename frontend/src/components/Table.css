@@ -40,23 +40,12 @@
   background: var(--color-hover);
 }
 
-/* 줄을 고를 수 있는 표: 고른 줄에 바탕색이 생겨서 양 끝에 여백을 둡니다. */
-.table--selectable tbody th,
-.table--selectable tbody td {
-  padding-right: 12px;
+/* 줄을 고를 수 있는 표. 마우스를 올려도 고른 줄의 색은 그대로입니다. */
+.table__pickable {
+  cursor: pointer;
 }
 
-.table--selectable th:first-child {
-  padding-left: 8px;
-}
-
-.table--selectable th:last-child,
-.table--selectable td:last-child {
-  padding-right: 8px;
-}
-
-/* 마우스를 올려도 고른 줄의 색은 그대로입니다. */
-.table tbody tr.table__selected > * {
+.table tbody tr[aria-current='true'] > * {
   background: var(--color-selected);
 }
 

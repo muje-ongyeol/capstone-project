@@ -5,6 +5,8 @@
 @import '@fontsource/jetbrains-mono/500.css';
 @import './styles/tokens.css';
 @import './styles/button.css';
+@import './styles/field.css';
+@import './styles/page.css';
 
 *,
 *::before,
