@@ -1,0 +1,109 @@
+{
+  "modelVersion": "damage-seg-v0.1.0",
+  "referenceImageWidth": 1920,
+  "referenceImageHeight": 1080,
+  "alignment": {
+    "success": true,
+    "status": "SUCCESS",
+    "inlierRatio": 0.9809,
+    "reprojectionError": 0.2787,
+    "validRatio": 0.9989
+  },
+  "regions": [
+    {
+      "regionKey": "R001",
+      "beforeRegionKey": "R001",
+      "type": "TEAR",
+      "status": "EXPANDED",
+      "beforeAreaRatio": 1.2,
+      "afterAreaRatio": 1.8,
+      "deltaAreaRatio": 0.6,
+      "bbox": {
+        "x": 320,
+        "y": 180,
+        "width": 180,
+        "height": 280
+      }
+    },
+    {
+      "regionKey": "R002",
+      "beforeRegionKey": "R002",
+      "type": "FLAKING",
+      "status": "EXISTING",
+      "beforeAreaRatio": 0.8,
+      "afterAreaRatio": 0.8,
+      "deltaAreaRatio": 0.0,
+      "bbox": {
+        "x": 850,
+        "y": 420,
+        "width": 180,
+        "height": 120
+      }
+    },
+    {
+      "regionKey": "R003",
+      "beforeRegionKey": "R003",
+      "type": "DISCOLORATION",
+      "status": "EXISTING",
+      "beforeAreaRatio": 2.3,
+      "afterAreaRatio": 2.3,
+      "deltaAreaRatio": 0.0,
+      "bbox": {
+        "x": 1200,
+        "y": 600,
+        "width": 250,
+        "height": 200
+      }
+    },
+    {
+      "regionKey": "R004",
+      "beforeRegionKey": null,
+      "type": "FLAKING",
+      "status": "NEW",
+      "beforeAreaRatio": 0.0,
+      "afterAreaRatio": 0.5,
+      "deltaAreaRatio": 0.5,
+      "bbox": {
+        "x": 650,
+        "y": 750,
+        "width": 120,
+        "height": 100
+      }
+    }
+  ],
+  "summary": {
+    "newCount": 1,
+    "existingCount": 2,
+    "expandedCount": 1,
+    "beforeTotalDamageRatio": 4.3,
+    "afterTotalDamageRatio": 5.4,
+    "deltaTotalDamageRatio": 1.1,
+    "byType": [
+      {
+        "type": "FLAKING",
+        "beforeAreaRatio": 0.8,
+        "afterAreaRatio": 1.3,
+        "deltaAreaRatio": 0.5
+      },
+      {
+        "type": "TEAR",
+        "beforeAreaRatio": 1.2,
+        "afterAreaRatio": 1.8,
+        "deltaAreaRatio": 0.6
+      },
+      {
+        "type": "DISCOLORATION",
+        "beforeAreaRatio": 2.3,
+        "afterAreaRatio": 2.3,
+        "deltaAreaRatio": 0.0
+      },
+      {
+        "type": "OTHER",
+        "beforeAreaRatio": 0.0,
+        "afterAreaRatio": 0.0,
+        "deltaAreaRatio": 0.0
+      }
+    ]
+  },
+  "comparisonImageBase64": "<BASE64_ENCODED_PNG>"
+}
