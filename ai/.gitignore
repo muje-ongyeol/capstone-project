@@ -1,0 +1,16 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Local data
+data/
+test_env.py
+
+# Model weights
+*.pt
+*.pth
+*.onnx
+
+# Environment
+.env
