@@ -179,10 +179,16 @@ export default function ArtworkNewPage() {
                 name="description"
                 rows={4}
                 className="text-input"
+                aria-invalid={Boolean(errors.description)}
+                aria-describedby={errors.description ? `${descriptionId}-error` : undefined}
                 value={form.description}
                 onChange={(event) => change('description', event.target.value)}
               />
-              {errors.description && <span className="field__error">{errors.description}</span>}
+              {errors.description && (
+                <span id={`${descriptionId}-error`} className="field__error">
+                  {errors.description}
+                </span>
+              )}
             </div>
           </form>
         </section>
