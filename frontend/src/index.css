@@ -4,6 +4,7 @@
 @import '@fontsource/jetbrains-mono/400.css';
 @import '@fontsource/jetbrains-mono/500.css';
 @import './styles/tokens.css';
+@import './styles/button.css';
 
 *,
 *::before,
@@ -39,6 +40,6 @@ textarea {
 
 /* 키보드(Tab)로 이동할 때 지금 위치를 보여 주는 테두리 */
 :focus-visible {
-  outline: 2px solid currentColor;
+  outline: 2px solid var(--color-ink);
   outline-offset: 2px;
 }

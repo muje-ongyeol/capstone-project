@@ -1,0 +1,46 @@
+/*
+  공통 버튼. <button>과 <Link>에 똑같이 씁니다.
+  예: className="btn btn--primary"
+*/
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--control-height);
+  padding: 0 20px;
+  border: 1px solid var(--color-line);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* 화면에서 가장 중요한 버튼 하나 */
+.btn--primary {
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+}
+
+.btn--primary:hover {
+  border-color: var(--color-ink-hover);
+  background: var(--color-ink-hover);
+}
+
+.btn--secondary {
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+
+.btn--secondary:hover {
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+}
+
+.btn:disabled {
+  border-color: transparent;
+  background: var(--color-disabled);
+  color: var(--color-sub);
+  cursor: default;
+}

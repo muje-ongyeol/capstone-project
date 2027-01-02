@@ -24,7 +24,8 @@ npm run dev   # 개발 서버 실행 → http://localhost:5173
 | --- | --- |
 | `src/router.tsx` | 주소(URL)와 화면 연결 |
 | `src/components/layout/` | 공통 레이아웃 (상단 메뉴) |
-| `src/pages/` | 화면 (대시보드, 작품, 대여, 검증) |
+| `src/auth/` | 로그인한 사람 기억하기, 로그인 안 한 사람 막기 |
+| `src/pages/` | 화면 (로그인, 대시보드, 작품, 대여, 검증) |
 | `src/api/` | API 함수. 지금은 mock 데이터 사용 (`client.ts`의 `USE_MOCK`) |
 | `src/api/mock/` | 가짜 작품·이력 데이터 (모두 지어낸 값) |
 | `src/types/` | 데이터 모양(타입). 응답 형식 확정 전이라 가정한 부분이 있음 |
