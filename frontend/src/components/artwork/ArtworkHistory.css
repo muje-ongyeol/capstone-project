@@ -1,0 +1,74 @@
+.artwork-history__count,
+.artwork-history__empty {
+  color: var(--color-sub);
+}
+
+.artwork-history__empty {
+  margin: 0;
+}
+
+.artwork-history__count {
+  margin-left: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.trail {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trail > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 20px;
+}
+
+/* 네모를 잇는 세로선. 첫 줄은 위쪽, 마지막 줄은 아래쪽을 비웁니다. */
+.trail--linked > li::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 26px;
+  border-left: 1px solid var(--color-line);
+  content: '';
+}
+
+.trail--linked > li:first-child::before {
+  top: 50%;
+}
+
+.trail--linked > li:last-child::before {
+  bottom: 50%;
+}
+
+.trail__number {
+  position: relative; /* 선 위에 오게 */
+  display: grid;
+  place-items: center;
+  align-self: center;
+  height: 36px;
+  border: 1px solid var(--color-line);
+  background: var(--color-bg);
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
+
+.trail__body {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr) auto auto;
+  gap: 4px 16px;
+  align-items: center;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.trail__date,
+.trail__author {
+  color: var(--color-sub);
+}
+
+.trail__name {
+  font-weight: 700;
+}

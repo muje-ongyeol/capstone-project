@@ -1,0 +1,9 @@
+/* 05 작품 상세. 값은 A-2 시안 그대로입니다. */
+.artwork-detail__info {
+  margin-top: 20px;
+}
+
+.artwork-detail__empty {
+  margin: 0;
+  color: var(--color-sub);
+}

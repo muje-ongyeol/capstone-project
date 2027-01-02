@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react'
 
 export function useLoad<T>(load: () => Promise<T>) {
   const [data, setData] = useState<T | null>(null)
-  const [failed, setFailed] = useState(false)
+  const [error, setError] = useState<unknown>(null) // 실패한 이유. 실패하지 않았으면 null
   const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
@@ -15,11 +15,11 @@ export function useLoad<T>(load: () => Promise<T>) {
       (result) => {
         if (ignore) return
         setData(result)
-        setFailed(false)
+        setError(null)
       },
-      (error) => {
-        console.error(error)
-        if (!ignore) setFailed(true)
+      (reason) => {
+        console.error(reason)
+        if (!ignore) setError(reason)
       },
     )
     return () => {
@@ -29,9 +29,9 @@ export function useLoad<T>(load: () => Promise<T>) {
 
   function retry() {
     setData(null)
-    setFailed(false)
+    setError(null)
     setAttempt(attempt + 1)
   }
 
-  return { data, failed, retry }
+  return { data, failed: error !== null, error, retry }
 }
