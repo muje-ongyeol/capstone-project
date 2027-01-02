@@ -51,8 +51,7 @@
 
 .login__logo,
 .login__logo-en {
-  font-family: var(--font-logo);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .login__logo {
