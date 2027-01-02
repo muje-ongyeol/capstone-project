@@ -9,7 +9,7 @@ import './LoginPage.css'
 
 export default function LoginPage() {
   const navigate = useNavigate()
-  const [loginId, setLoginId] = useState('')
+  const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState('')
@@ -17,22 +17,22 @@ export default function LoginPage() {
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault() // 브라우저가 화면을 새로고침하지 않게 막습니다.
-    if (!loginId.trim() || !password) {
-      setError('아이디와 비밀번호를 입력해 주세요.')
+    if (!email.trim() || !password) {
+      setError('이메일과 비밀번호를 입력해 주세요.')
       return
     }
 
     setError('')
     setLoading(true)
     try {
-      const { user } = await login({ loginId: loginId.trim(), password })
+      const { user } = await login({ email: email.trim(), password })
       saveUser(user)
       navigate('/', { replace: true })
     } catch (e) {
-      // 401: 아이디나 비밀번호가 틀림. 나머지는 서버·인터넷 문제로 봅니다.
+      // 401: 이메일이나 비밀번호가 틀림. 나머지는 서버·인터넷 문제로 봅니다.
       setError(
         e instanceof ApiError && e.status === 401
-          ? '아이디 또는 비밀번호가 맞지 않습니다.'
+          ? '이메일 또는 비밀번호가 맞지 않습니다.'
           : '로그인하지 못했습니다. 잠시 후 다시 시도해 주세요.',
       )
       setLoading(false)
@@ -103,14 +103,15 @@ export default function LoginPage() {
           <h1>로그인</h1>
 
           <div className="login__field">
-            <label htmlFor="login-id">아이디</label>
+            <label htmlFor="login-email">이메일</label>
             <span className="login__input">
               <input
-                id="login-id"
+                id="login-email"
+                type="email"
                 autoComplete="username"
-                placeholder="아이디 입력"
-                value={loginId}
-                onChange={(event) => setLoginId(event.target.value)}
+                placeholder="이메일 입력"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
               />
             </span>
           </div>
