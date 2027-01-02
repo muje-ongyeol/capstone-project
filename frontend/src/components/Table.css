@@ -19,6 +19,11 @@
   vertical-align: top;
 }
 
+/* 대시보드가 아닌 화면의 표는 칸 내용을 가운데에 맞춥니다. */
+.page .table tbody > tr > * {
+  vertical-align: middle;
+}
+
 .table thead th {
   padding: 0 20px 8px 0;
   color: var(--color-muted);
@@ -38,6 +43,15 @@
 
 .table tbody tr:hover > * {
   background: var(--color-hover);
+}
+
+/* 줄을 고를 수 있는 표. 마우스를 올려도 고른 줄의 색은 그대로입니다. */
+.table__pickable {
+  cursor: pointer;
+}
+
+.table tbody tr[aria-current='true'] > * {
+  background: var(--color-selected);
 }
 
 .table-empty {

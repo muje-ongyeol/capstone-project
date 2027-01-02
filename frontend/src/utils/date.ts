@@ -2,9 +2,9 @@
 
 const DAY_MS = 24 * 60 * 60 * 1000
 
-// 2026-12-18 → 2026.12.18
+// 2026-12-18 → 2026.12.18. 뒤에 시각이 붙어 있으면(2026-12-18T10:00:00+09:00) 날짜만 씁니다.
 export function formatDate(date: string) {
-  return date.replaceAll('-', '.')
+  return date.slice(0, 10).replaceAll('-', '.')
 }
 
 // 2026.11.02 – 2026.12.18

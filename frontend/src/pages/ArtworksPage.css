@@ -1,0 +1,27 @@
+/* 03 작품 목록. 값은 A-2 시안 그대로입니다. */
+.artworks__search {
+  max-width: 360px;
+  margin-bottom: 12px;
+}
+
+.artworks__pick {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+  font-size: inherit;
+  font-weight: 700;
+  line-height: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.artworks__pick:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.artworks__empty {
+  margin: 0;
+  color: var(--color-sub);
+}

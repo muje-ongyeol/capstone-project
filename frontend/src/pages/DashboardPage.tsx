@@ -5,6 +5,7 @@ import { getDashboard } from '../api/dashboard.ts'
 import { getUser } from '../auth/session.ts'
 import DashboardMemo from '../components/dashboard/DashboardMemo.tsx'
 import PageTitle from '../components/layout/PageTitle.tsx'
+import LoadError from '../components/LoadError.tsx'
 import Table, { type Column } from '../components/Table.tsx'
 import { useLoad } from '../hooks/useLoad.ts'
 import type {
@@ -26,12 +27,7 @@ export default function DashboardPage() {
       {data ? (
         <DashboardContent data={data} />
       ) : failed ? (
-        <div role="alert">
-          <p>대시보드를 불러오지 못했습니다.</p>
-          <button type="button" className="btn btn--secondary" onClick={retry}>
-            다시 시도
-          </button>
-        </div>
+        <LoadError message="대시보드를 불러오지 못했습니다." onRetry={retry} />
       ) : (
         <p role="status">불러오는 중입니다.</p>
       )}
@@ -143,7 +139,7 @@ function DashboardContent({ data }: { data: DashboardResponse }) {
           getKey={(item) => item.requestId}
           emptyText="새 대여 요청이 없습니다."
         />
-        <Link to="/loans/new" className="btn btn--secondary dashboard__more">
+        <Link to="/loans/new" className="btn btn--secondary btn--wide dashboard__more">
           대여 등록
         </Link>
       </Section>
@@ -164,7 +160,7 @@ function DashboardContent({ data }: { data: DashboardResponse }) {
           getKey={(loan) => loan.loanId}
           emptyText="대여 중인 작품이 없습니다."
         />
-        <Link to="/loans" className="btn btn--secondary dashboard__more">
+        <Link to="/loans" className="btn btn--secondary btn--wide dashboard__more">
           모든 대여
         </Link>
       </Section>

@@ -26,7 +26,8 @@
   --color-selected: #f2f2f2; /* 고른 줄 바탕 */
 
   --color-ink-hover: #333333; /* 검은 버튼에 마우스를 올렸을 때 */
-  --color-disabled: #ececec; /* 누를 수 없는 버튼 바탕 */
+  --color-disabled: #ececec; /* 누를 수 없는 버튼 바탕, 사진이 없는 칸 */
+  --color-disabled-text: #a0a0a0; /* 누를 수 없는 글자 버튼 */
 
   /* 뜻이 있는 색: 정해진 곳에만 씁니다 */
   --color-danger: #c4281c; /* 변조 의심, 해시 불일치, 다음 할 일 */

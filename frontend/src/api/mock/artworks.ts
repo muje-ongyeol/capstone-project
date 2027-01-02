@@ -3,46 +3,43 @@ import type {
   ArtworkDetail,
   ArtworkListResponse,
   ArtworkSearchParams,
+  ArtworkStatus,
   ArtworkSummary,
 } from '../../types/artwork.ts'
-import type { ArtworkHistoryResponse } from '../../types/history.ts'
 import { ApiError } from '../client.ts'
-import { artworkData } from './artworkData.ts'
-import { historyData } from './historyData.ts'
+import { artworkData, type MockArtwork } from './artworkData.ts'
 
-// 상세 정보에서 목록에 필요한 정보만 골라냅니다.
-function toSummary(artwork: ArtworkDetail): ArtworkSummary {
-  const { id, managementNumber, title, artist, period, format, status, image } = artwork
-  return { id, managementNumber, title, artist, period, format, status, image }
+// 목록에 필요한 정보만 골라냅니다.
+function toSummary(artwork: MockArtwork): ArtworkSummary {
+  const { artworkId, managementNumber, title, artist, era, thumbnailUrl, status, lastRecordAt } =
+    artwork
+  return { artworkId, managementNumber, title, artist, era, thumbnailUrl, status, lastRecordAt }
 }
 
 export function searchArtworks(params: ArtworkSearchParams): ArtworkListResponse {
   const keyword = (params.keyword ?? '').trim().toLowerCase()
+  const page = params.page ?? 0
+  const size = params.size ?? 20
 
-  const items = artworkData
-    .filter((artwork) => !params.format || artwork.format === params.format)
-    .filter((artwork) =>
-      [artwork.title, artwork.artist, artwork.managementNumber].some((text) =>
-        text.toLowerCase().includes(keyword),
-      ),
-    )
-    .map(toSummary)
+  const found = artworkData.filter((artwork) =>
+    [artwork.title, artwork.managementNumber].some((text) => text.toLowerCase().includes(keyword)),
+  )
+  const countOf = (status: ArtworkStatus) => found.filter((item) => item.status === status).length
+  const filtered = found.filter((item) => !params.status || item.status === params.status)
 
-  return { items, totalCount: items.length }
+  return {
+    items: filtered.slice(page * size, (page + 1) * size).map(toSummary),
+    page,
+    size,
+    totalElements: filtered.length,
+    totalPages: Math.ceil(filtered.length / size),
+    statusCounts: { IN_STORAGE: countOf('IN_STORAGE'), ON_LOAN: countOf('ON_LOAN') },
+  }
 }
 
-export function findArtwork(artworkId: string): ArtworkDetail {
-  const artwork = artworkData.find((item) => item.id === artworkId)
+export function findArtwork(artworkId: number): ArtworkDetail {
+  const artwork = artworkData.find((item) => item.artworkId === artworkId)
   if (!artwork) throw new ApiError(404, '작품을 찾을 수 없습니다.')
-  return artwork
-}
-
-export function findHistory(artworkId: string): ArtworkHistoryResponse {
-  findArtwork(artworkId) // 없는 작품이면 여기서 404 에러
-
-  // 날짜가 최신인 기록부터 정렬합니다.
-  const items = historyData
-    .filter((item) => item.artworkId === artworkId)
-    .sort((a, b) => b.occurredAt.localeCompare(a.occurredAt))
-  return { items }
+  const { lastRecordAt: _, ...detail } = artwork // 상세 응답에는 없는 값
+  return detail
 }
