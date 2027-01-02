@@ -3,6 +3,7 @@
 import { createBrowserRouter } from 'react-router'
 import AppLayout from './components/layout/AppLayout.tsx'
 import ArtworksPage from './pages/ArtworksPage.tsx'
+import BorrowedPage from './pages/BorrowedPage.tsx'
 import DashboardPage from './pages/DashboardPage.tsx'
 import ErrorPage from './pages/ErrorPage.tsx'
 import LoansPage from './pages/LoansPage.tsx'
@@ -20,7 +21,8 @@ export const router = createBrowserRouter([
       // index: 첫 주소(/)에서 보여 줄 화면
       { index: true, element: <DashboardPage /> },
       { path: 'artworks', element: <ArtworksPage /> },
-      { path: 'loans', element: <LoansPage /> },
+      { path: 'loans', element: <LoansPage /> }, // 빌려준 작품
+      { path: 'borrowed', element: <BorrowedPage /> }, // 빌린 작품
       { path: 'verify', element: <VerifyPage /> }, // 로그인 없이 쓰는 화면
       // 위에 없는 주소는 모두 "페이지를 찾을 수 없음"
       { path: '*', element: <NotFoundPage /> },
