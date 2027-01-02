@@ -1,0 +1,103 @@
+/* 상단 메뉴와 내용 영역. 값은 A-2 시안 그대로입니다. */
+.app-header {
+  border-bottom: 1px solid var(--color-line-header);
+}
+
+/* 시안처럼 내용 폭 1240px 안에 양옆 여백 32px을 더합니다. */
+.app-header__inner,
+.app-main {
+  width: 100%;
+  max-width: calc(var(--page-width) + var(--page-gutter) * 2);
+  margin: 0 auto;
+  padding: 0 var(--page-gutter);
+}
+
+.app-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 16px;
+}
+
+/* 로고 칸과 사용자 칸의 폭이 같아서 메뉴가 정확히 가운데에 옵니다. */
+.app-header__brand,
+.app-header__user {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.app-header__brand {
+  padding: 17px 0;
+  line-height: 40px;
+}
+
+.app-logo {
+  display: flex;
+  width: fit-content; /* 글자 부분만 눌리게 */
+  align-items: baseline;
+  gap: 12px;
+  font-family: var(--font-logo);
+  font-size: 28px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.app-logo__en {
+  color: var(--color-muted);
+  font-size: 19px;
+}
+
+.app-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px 64px;
+  padding: 24px 0;
+}
+
+.app-nav a {
+  font-size: 19px;
+  line-height: 28px;
+  text-decoration: none;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+}
+
+.app-nav a:hover,
+.app-nav a.active {
+  text-decoration-line: underline;
+}
+
+.app-nav a.active {
+  font-weight: 700;
+}
+
+.app-header__user {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px 14px;
+  padding: 12px 0;
+  font-size: 15px;
+}
+
+.app-header__divider {
+  width: 1px;
+  height: 16px;
+  background: var(--color-divider);
+}
+
+.app-main {
+  padding-top: 44px;
+  padding-bottom: 40px;
+}
+
+/* 좁은 화면(휴대폰)에서는 메뉴 사이 간격을 줄입니다. */
+@media (max-width: 700px) {
+  .app-nav {
+    gap: 8px 28px;
+    padding: 8px 0 16px;
+  }
+}

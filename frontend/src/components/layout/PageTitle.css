@@ -1,0 +1,17 @@
+.page-title {
+  margin-bottom: 32px;
+  font-size: 32px;
+  line-height: 45px;
+  letter-spacing: -0.01em;
+}
+
+.page-title__parent {
+  color: var(--color-muted);
+}
+
+.page-title h1 {
+  margin: 0;
+  font-size: inherit;
+  font-weight: 500;
+  line-height: inherit;
+}
