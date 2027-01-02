@@ -1,0 +1,153 @@
+.memo {
+  display: grid;
+  /* 한 칸이 320px보다 좁아지면 위아래로 놓입니다. */
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  margin-bottom: 56px;
+  border: 1px solid var(--color-line);
+  font-size: 16px;
+}
+
+.memo__column {
+  min-width: 0;
+}
+
+@media (min-width: 760px) {
+  .memo__column + .memo__column {
+    border-left: 1px solid var(--color-line);
+  }
+}
+
+.memo h2 {
+  margin: 0;
+  padding: 10px 18px;
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 26px;
+}
+
+.memo__body {
+  display: flex;
+  flex-direction: column;
+  height: 270px;
+}
+
+/* 항목이 많으면 목록만 스크롤됩니다. */
+.memo ul {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 0 18px;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.memo li {
+  border-bottom: 1px solid var(--color-line-soft);
+}
+
+/* li의 밑줄을 없애려고 .memo를 함께 적습니다. */
+.memo .memo__empty {
+  padding: 10px 0;
+  border-bottom: 0;
+  color: var(--color-muted);
+}
+
+.memo__todo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 45px;
+}
+
+.memo__todo input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--color-ink);
+  cursor: pointer;
+}
+
+.memo__todo a,
+.memo__todo span {
+  flex: 1;
+  min-width: 0;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.memo__todo a:hover,
+.memo__add button:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.memo__todo--done a,
+.memo__todo--done span {
+  color: var(--color-muted);
+  text-decoration: line-through;
+}
+
+.memo__add {
+  flex: none;
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 18px;
+}
+
+.memo__add input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-ink);
+  font-size: 16px;
+}
+
+.memo__add input::placeholder {
+  color: var(--color-muted);
+}
+
+.memo__add button {
+  flex: none;
+  height: 36px;
+  padding: 0 0 0 16px;
+  border: 0;
+  background: transparent;
+  color: var(--color-ink);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.memo__notice {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-ink);
+  font-size: 16px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.memo__notice--read {
+  color: var(--color-read);
+  font-weight: 500;
+}
+
+.memo__date {
+  flex: none;
+  font-weight: 500;
+}

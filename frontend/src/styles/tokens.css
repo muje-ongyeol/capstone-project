@@ -17,6 +17,7 @@
   /* 보조 색 */
   --color-muted: #767676; /* 상위 이름, 표 머리글 */
   --color-sub: #6b6b6b; /* 보조 글자 */
+  --color-read: #5e5e5e; /* 읽은 알림 */
   --color-line-header: #e5e5e5; /* 상단 메뉴 아래 선 */
   --color-line-soft: #cfcfcf; /* 메모장 안쪽의 옅은 선 */
   --color-line-control: #8c8c8c; /* 입력칸 테두리 */
