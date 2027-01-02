@@ -9,6 +9,7 @@
 
 .artwork-history__count {
   margin-left: 8px;
+  font-variant-numeric: tabular-nums;
 }
 
 .trail {

@@ -32,16 +32,31 @@ const gwangpoRows: Row[] = [
 
 const DAY_MS = 24 * 60 * 60 * 1000
 
-// 나머지 작품은 기록 수에 맞춰 만듭니다. 처음은 입고, 마지막은 최근 리포트, 그 사이는 정기 점검입니다.
+// 대여 한 번에 남는 기록. 최신 기록이 먼저입니다.
+const LOAN_STEPS: (RecordType | ReportType)[] = [
+  'LOAN_RETURN_BEFORE',
+  'LOAN_IN_AFTER',
+  'LOAN',
+  'LOAN_OUT_BEFORE',
+]
+const DASOL_ARTWORK_IDS = [2, 6] // 다솔박물관이 빌린 작품. 나머지는 누리미술관
+
+// 나머지 작품은 기록 수에 맞춰 만듭니다. 최근 대여의 기록이 먼저 오고, 그 앞은 정기 점검과 입고입니다.
 function makeRows({ artworkId, recordCount, latestConditionReport }: MockArtwork): Row[] {
   if (!latestConditionReport) return []
   const { reportId, reportType, confirmedAt } = latestConditionReport
+  const firstStep = LOAN_STEPS.indexOf(reportType)
+  const latest = firstStep >= 0 ? LOAN_STEPS.slice(firstStep) : [reportType]
+  const borrowerName = DASOL_ARTWORK_IDS.includes(artworkId) ? '정다솔' : '이대여'
   return Array.from({ length: recordCount }, (_, index): Row => {
     const recordId = artworkId * 1000 + recordCount - index
     const date = new Date(Date.parse(confirmedAt) - index * 60 * DAY_MS).toISOString().slice(0, 10)
-    const type = index === 0 ? reportType : index === recordCount - 1 ? 'INTAKE' : 'PERIODIC'
+    const type = latest[index] ?? (index === recordCount - 1 ? 'INTAKE' : 'PERIODIC')
     const code = recordId.toString(16).padStart(4, '0').slice(-4)
-    return [recordId, date, type, index === 0 ? reportId : recordId, '김학예', code, code]
+    const targetId = index === 0 ? reportId : type === 'LOAN' ? artworkId : recordId
+    // 인수 확인과 반납 전 리포트는 빌린 기관이 씁니다.
+    const byBorrower = type === 'LOAN_IN_AFTER' || type === 'LOAN_RETURN_BEFORE'
+    return [recordId, date, type, targetId, byBorrower ? borrowerName : '김학예', code, code]
   })
 }
 

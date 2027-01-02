@@ -63,7 +63,7 @@ export default function ArtworkHistory({ artworkId }: { artworkId: number }) {
           />
           {data.items.length > 0 ? (
             // 한 유형만 골라 보면 서로 이어진 기록이 아니라서 잇는 선을 그리지 않습니다.
-            <ol aria-label="이력 사슬" className={type ? 'trail' : 'trail trail--linked'}>
+            <ol aria-label="이력 사슬" className={data.totalElements === total ? 'trail trail--linked' : 'trail'}>
               {data.items.map((record) => (
                 <HistoryRow key={record.recordId} record={record} />
               ))}
@@ -129,7 +129,7 @@ function AnchorText({ status }: { status: HistoryRecord['anchor']['status'] }) {
 
 function recordName({ recordType, reportType, title }: HistoryRecord) {
   if (reportType) return reportTitle(reportType)
-  return title || RECORD_TYPE_LABEL[recordType]
+  return recordType === 'LOAN' ? title : RECORD_TYPE_LABEL[recordType]
 }
 
 // 눌렀을 때 갈 주소. 시안대로 대여에 관한 기록만 연결합니다.
