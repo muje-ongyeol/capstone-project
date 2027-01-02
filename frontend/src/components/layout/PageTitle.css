@@ -27,6 +27,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 12px;
+  letter-spacing: normal; /* 제목의 좁은 자간이 버튼에 이어지지 않게 */
 }
 
 .page-title h1 {

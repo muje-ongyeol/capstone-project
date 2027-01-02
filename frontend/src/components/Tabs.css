@@ -17,6 +17,7 @@
   color: var(--color-sub);
   font-size: 17px;
   font-weight: 500;
+  line-height: 1.5;
   white-space: nowrap;
   cursor: pointer;
 }

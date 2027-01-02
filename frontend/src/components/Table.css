@@ -19,6 +19,11 @@
   vertical-align: top;
 }
 
+/* 대시보드가 아닌 화면의 표는 칸 내용을 가운데에 맞춥니다. */
+.page .table tbody > tr > * {
+  vertical-align: middle;
+}
+
 .table thead th {
   padding: 0 20px 8px 0;
   color: var(--color-muted);
