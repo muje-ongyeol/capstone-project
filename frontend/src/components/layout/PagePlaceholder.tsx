@@ -2,10 +2,15 @@
 import { currentUser } from '../../api/mock/currentUser.ts'
 import PageTitle from './PageTitle.tsx'
 
-export default function PagePlaceholder({ title }: { title: string }) {
+interface PagePlaceholderProps {
+  parent?: string // 상위 이름. 적지 않으면 기관명이 보입니다.
+  title: string
+}
+
+export default function PagePlaceholder({ parent, title }: PagePlaceholderProps) {
   return (
     <>
-      <PageTitle parent={currentUser.institution} title={title} />
+      <PageTitle parent={parent ?? currentUser.institution} title={title} />
       <p>준비 중인 화면입니다.</p>
     </>
   )

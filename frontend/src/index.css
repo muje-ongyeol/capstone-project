@@ -1,7 +1,6 @@
 /* 모든 화면에 공통으로 적용되는 기본 스타일 */
 /* 글꼴: 화면에 나온 글자에 필요한 조각만 내려받습니다. */
 @import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
-@import '@fontsource/hahmlet/600.css';
 @import '@fontsource/jetbrains-mono/400.css';
 @import '@fontsource/jetbrains-mono/500.css';
 @import './styles/tokens.css';
